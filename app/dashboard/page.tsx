@@ -11,6 +11,8 @@ import { buildChartData } from "@/lib/chart-data";
 import { evaluateProfileHealth } from "@/lib/profile-health";
 import { calculatePulseScore } from "@/lib/pulse-score";
 import { PulseScoreCard } from "@/components/dashboard/pulse-score-card";
+import { Achievements } from "@/components/dashboard/achievements";
+import { getAchievements } from "@/lib/achievements";
 import { DashboardHeader } from "@/components/dashboard/dashboard-header";
 import { ProfileCard } from "@/components/profile/profile-card";
 import { ProfileHealth } from "@/components/profile/profile-health";
@@ -63,6 +65,7 @@ function renderDashboard(data: Awaited<ReturnType<typeof getProfileAnalysis>>, u
         <DashboardHeader username={username} />
         <ProfileCard profile={profile} />
         <PulseScoreCard result={calculatePulseScore(profile, repositories)} />
+        <Achievements items={getAchievements(profile, repositories)} />
 
         <section className="stats-grid" aria-label="Repository statistics">
           <StatCard label="Repositories" value={formatNumber(analysis.totalRepositories)} detail="Public repositories" />

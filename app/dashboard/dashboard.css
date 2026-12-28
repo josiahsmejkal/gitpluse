@@ -191,3 +191,12 @@
 .score-breakdown .health-bar { margin: 8px 0; }
 @media (max-width: 1000px) { .score-breakdown { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 550px) { .score-breakdown { grid-template-columns: 1fr; } }
+.achievement-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+.achievement-card { display: flex; align-items: flex-start; gap: 11px; padding: 13px; border: 1px solid #2c3934; border-radius: 13px; background: #121a17; }
+.achievement-mark { display: grid; place-items: center; flex: 0 0 34px; height: 34px; border-radius: 10px; background: #25302a; color: #92a398; font-size: 22px; }
+.achievement-card.earned .achievement-mark { color: #8ff0a5; background: #23402b; }
+.achievement-card h3 { font-size: 14px; font-weight: 700; margin: 0; }
+.achievement-card p { font-size: 12px; line-height: 1.5; color: #aab7c4; margin: 4px 0; }
+.achievement-status { color: #8bd99c; font-size: 11px; font-weight: 700; }
+@media (max-width: 900px) { .achievement-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 550px) { .achievement-grid { grid-template-columns: 1fr; } }
