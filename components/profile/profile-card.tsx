@@ -13,7 +13,7 @@ export function ProfileCard({ profile }: { profile: GitHubProfile }) {
       />
       <div className="profile-summary">
         <p className="section-kicker">GitHub profile</p>
-        <h1>{profile.name ?? profile.login}</h1>
+        <h2>{profile.name ?? profile.login}</h2>
         <a href={profile.html_url} target="_blank" rel="noopener noreferrer">@{profile.login}</a>
         {profile.bio ? <p className="profile-bio">{profile.bio}</p> : null}
         <dl className="profile-meta">

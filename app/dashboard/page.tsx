@@ -4,6 +4,7 @@ import { GitHubApiError } from "@/lib/github";
 import { getProfileAnalysis } from "@/lib/profile";
 import { formatNumber } from "@/lib/utils";
 import { DashboardSidebar } from "@/components/dashboard/dashboard-sidebar";
+import { DashboardHeader } from "@/components/dashboard/dashboard-header";
 import { ProfileCard } from "@/components/profile/profile-card";
 import { ProfileHealth } from "@/components/profile/profile-health";
 import { StatCard } from "@/components/cards/stat-card";
@@ -29,6 +30,7 @@ export default async function DashboardPage() {
       <main className="dashboard-shell">
         <DashboardSidebar username={username} />
         <div className="dashboard-main">
+          <DashboardHeader username={username} />
           <ProfileCard profile={profile} />
 
           <section className="stats-grid" aria-label="Repository statistics">
