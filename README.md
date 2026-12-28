@@ -13,11 +13,7 @@ npm run dev
 
 Open http://localhost:3000 and enter a GitHub username. The profile page shows the score, its inputs, and a copyable Markdown embed.
 
-<<<<<<< HEAD
 The social dock links to josiahsmejkal's public accounts by default. Its optional social settings are listed in `.env.example`.
-=======
-To connect the social dock, copy `.env.example` to `.env.local` and fill in the public LinkedIn, Instagram and portfolio URLs and your Gmail address. GitHub links to josiahsmejkal by default. Unconfigured links appear dimmed and cannot be opened. Restart the development server after editing the file.
->>>>>>> c7190b96957c225c5349e334736abb6005685b34
 
 ## Scope
 
@@ -36,12 +32,8 @@ The sample contains up to 100 recently updated public repositories, excluding fo
 
 ## Routes
 
-<<<<<<< HEAD
 - `/u/{username}` displays a public profile. Existing `/{username}` links redirect there.
 - `/api/profile/{username}` returns the public profile report as JSON.
-=======
-- `/{username}` displays a public profile.
->>>>>>> c7190b96957c225c5349e334736abb6005685b34
 - `/api/badge/{username}` returns an SVG image.
 
 The copied embed uses the current site's origin. Deploy to a public domain before adding it to a GitHub README.
@@ -58,7 +50,6 @@ Import the repository into Vercel using the Next.js preset. No environment varia
 
 ## Structure
 
-<<<<<<< HEAD
 - `app/` contains pages, layouts and API routes.
 - `components/landing/` contains the homepage search and wordmark.
 - `components/badge/` contains the Markdown copy control.
@@ -68,11 +59,6 @@ Import the repository into Vercel using the Next.js preset. No environment varia
 - `lib/github.ts`, `lib/score.ts` and `lib/badge.ts` handle public data, scoring and SVG rendering.
 - `lib/profile.ts` combines the public data and score.
 - `public/` contains static assets and `scripts/` contains the PNG export script.
-=======
-- `app/` contains pages and the badge route.
-- `components/` contains the navigation, search and copy controls.
-- `lib/profile.ts` fetches public metrics and calculates the score.
->>>>>>> c7190b96957c225c5349e334736abb6005685b34
 
 ## License
 
