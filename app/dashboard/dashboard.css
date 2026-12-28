@@ -164,3 +164,10 @@
   .dashboard-shell .dashboard-two-column, .dashboard-shell .insight-grid, .dashboard-shell .activity-grid { grid-template-columns: 1fr; }
   .dashboard-shell .panel { padding: 16px; }
 }
+.public-highlights { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.public-highlights h2 { margin: 6px 0 10px; font-size: 21px; font-weight: 750; overflow-wrap: anywhere; }
+.public-highlights h2 a { color: #9ce7aa; }
+.organization-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.organization-list a { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px 4px 4px; border: 1px solid #34473a; border-radius: 20px; font-size: 13px; }
+.organization-list img { border-radius: 50%; }
+@media (max-width: 900px) { .public-highlights { grid-template-columns: 1fr; } }

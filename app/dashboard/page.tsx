@@ -4,6 +4,7 @@ import { GitHubApiError } from "@/lib/github";
 import { getProfileAnalysis } from "@/lib/profile";
 import { formatNumber } from "@/lib/utils";
 import { DashboardSidebar } from "@/components/dashboard/dashboard-sidebar";
+import { PublicHighlights } from "@/components/dashboard/public-highlights";
 import { DashboardHeader } from "@/components/dashboard/dashboard-header";
 import { ProfileCard } from "@/components/profile/profile-card";
 import { ProfileHealth } from "@/components/profile/profile-health";
@@ -42,6 +43,7 @@ export default async function DashboardPage() {
           </section>
 
           <RepositoryInsights repositories={repositories} analysis={analysis} />
+          <PublicHighlights username={profile.login} repositories={repositories} />
 
           <section className="dashboard-two-column">
             <ProfileHealth {...health} />
