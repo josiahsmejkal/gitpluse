@@ -1,0 +1,8 @@
+import { Brand } from "@/components/brand";
+export function DocumentPage({ title, description, children }: { title: string; description: string; children: React.ReactNode }) {
+  return <div className="document-shell"><header className="landing-nav"><Brand/><a href="/">Home</a></header>
+    <main className="document-page"><a className="back-link" href="/">← Back to GitPulse</a><h1>{title}</h1><p className="document-lead">{description}</p>{children}</main></div>;
+}
+export function DocumentBlock({ title, children }: { title: string; children: React.ReactNode }) {
+  return <section className="document-block"><h2>{title}</h2>{children}</section>;
+}

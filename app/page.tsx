@@ -1,7 +1,14 @@
+<<<<<<< HEAD
 import { Brand } from "@/components/ui/brand";
 import { PixelWordmark } from "@/components/landing/pixel-wordmark";
 import { Dock } from "@/components/social/dock";
 import { LoginButton } from "@/components/auth/login-button";
+=======
+import { Brand } from "@/components/brand";
+import { Search } from "@/components/search";
+import { PixelWordmark } from "@/components/pixel-wordmark";
+import { Dock } from "@/components/dock";
+>>>>>>> c7190b96957c225c5349e334736abb6005685b34
 
 export default function Home() {
   return <div className="landing">
@@ -11,7 +18,14 @@ export default function Home() {
         <PixelWordmark/>
         <h1>See your GitHub activity<br className="desktop-break"/> at a glance.</h1>
         <p className="landing-lead">Turn your public GitHub profile into a dynamic badge for your README, with a transparent score you can explore.</p>
+<<<<<<< HEAD
         <div className="landing-auth"><LoginButton/></div>
+=======
+        <details className="badge-form">
+          <summary>Generate your badge</summary>
+          <Search/>
+        </details>
+>>>>>>> c7190b96957c225c5349e334736abb6005685b34
         <p className="landing-note">Takes a moment. Uses public GitHub data only.</p>
         <a className="hero-link" href="#score">▸ What does the score mean?</a>
         <div className="hero-dock"><Dock/><p>Made by josiahsmejkal</p></div>

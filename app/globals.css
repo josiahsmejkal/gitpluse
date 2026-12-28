@@ -103,6 +103,7 @@ body::before{
   .footer-inner{flex-direction:column;align-items:flex-start}
   .footer-links{text-align:left}.footer-links a{margin:0 16px 0 0}
 }
+<<<<<<< HEAD
 .landing-auth{display:flex;justify-content:center;margin:22px auto 0}
 .landing-auth form{margin:0}
 .dashboard-page{width:min(760px,calc(100% - 36px));margin:64px auto;flex:1}
@@ -200,6 +201,8 @@ body::before{
   .repository-table th:nth-child(4),.repository-table td:nth-child(4),
   .repository-table th:nth-child(5),.repository-table td:nth-child(5){display:none}
 }
+=======
+>>>>>>> c7190b96957c225c5349e334736abb6005685b34
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }

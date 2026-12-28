@@ -1,6 +1,9 @@
 node_modules
 .next
 .env*
+<<<<<<< HEAD
 .env.local
+=======
+>>>>>>> c7190b96957c225c5349e334736abb6005685b34
 !.env.example
 *.tsbuildinfo
