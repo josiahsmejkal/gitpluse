@@ -177,3 +177,7 @@
 .chart-description { margin: 0 0 12px; color: #aab7c4; font-size: 13px; }
 .chart-area { height: 220px; min-width: 0; }
 @media (max-width: 700px) { .analytics-charts { grid-template-columns: 1fr; } }
+.health-suggestions { margin-top: 16px; padding-top: 12px; border-top: 1px solid #29382f; }
+.health-suggestions h3 { font-size: 14px; font-weight: 700; color: #a5d6ac; }
+.health-suggestions ul { margin: 8px 0 0; padding-left: 18px; color: #c1cbd5; font-size: 13px; line-height: 1.6; }
+.health-note { font-size: 12px; margin-top: 12px; }

@@ -8,6 +8,7 @@ import { DashboardSidebar } from "@/components/dashboard/dashboard-sidebar";
 import { PublicHighlights } from "@/components/dashboard/public-highlights";
 import { AnalyticsCharts } from "@/components/charts/analytics-charts";
 import { buildChartData } from "@/lib/chart-data";
+import { evaluateProfileHealth } from "@/lib/profile-health";
 import { DashboardHeader } from "@/components/dashboard/dashboard-header";
 import { ProfileCard } from "@/components/profile/profile-card";
 import { ProfileHealth } from "@/components/profile/profile-health";
@@ -51,7 +52,7 @@ export default async function DashboardPage() {
 }
 
 function renderDashboard(data: Awaited<ReturnType<typeof getProfileAnalysis>>, username: string) {
-  const { profile, repositories, analysis, health } = data;
+  const { profile, repositories, analysis } = data;
 
   return (
     <main className="dashboard-shell">
@@ -73,7 +74,7 @@ function renderDashboard(data: Awaited<ReturnType<typeof getProfileAnalysis>>, u
         <AnalyticsCharts data={buildChartData(repositories)} />
 
         <section className="dashboard-two-column">
-          <ProfileHealth {...health} />
+          <ProfileHealth {...evaluateProfileHealth(profile, repositories)} />
           <LanguageList languages={analysis.languages} />
         </section>
 
