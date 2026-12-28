@@ -221,3 +221,8 @@ body:has(.pulse-grid)::before { display: none; }
 .github-button:hover { background: #2ea043; }
 .public-score-row { padding: 10px 0; border-bottom: 1px solid #34414a; }
 .public-score-row p { margin: 3px 0; }
+.badge-builder label { display: block; margin: 12px 0 6px; font-size: 13px; color: #aab7c4; font-weight: 650; }
+.badge-builder select { min-width: 160px; padding: 9px 12px; border: 1px solid #405047; border-radius: 9px; background: #17221b; color: #e6edf3; }
+.badge-builder select:focus-visible { outline: 2px solid #7ee787; outline-offset: 3px; }
+.badge-preview { display: flex; align-items: center; justify-content: center; min-height: 104px; margin-top: 14px; border: 1px solid #34414a; border-radius: 12px; background: #10161c; }
+.badge-preview img { max-width: 100%; height: auto; }
