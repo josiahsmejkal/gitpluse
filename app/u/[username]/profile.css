@@ -1,0 +1,29 @@
+.public-report { max-width: 920px; margin: 32px auto 56px; display: grid; gap: 16px; }
+.public-report .card { margin: 0; }
+.public-identity { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.public-identity .avatar { width: 88px; height: 88px; border: 2px solid #39d353; }
+.public-identity h1 { margin: 3px 0; font-size: clamp(28px, 4vw, 40px); font-weight: 800; letter-spacing: -.05em; }
+.public-identity .share-control { margin-left: auto; }
+.share-control [role="status"] { display: block; font-size: 12px; }
+.public-report .panel { border-radius: 16px; }
+.public-report .panel h2 { font-size: 22px; font-weight: 750; }
+.public-report .score-total { display: flex; align-items: baseline; gap: 5px; }
+.public-report .score-total strong { color: #7ee787; font-size: 34px; }
+.public-report .score-total b { color: #7ee787; margin-left: 6px; }
+.public-report .score-breakdown { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 12px; margin-top: 14px; }
+.public-report .score-row { display: flex; justify-content: space-between; gap: 5px; font-size: 13px; }
+.public-report .score-breakdown p { color: #aab7c4; font-size: 12px; }
+.public-report .health-bar { margin: 8px 0; }
+.public-report .achievement-grid, .public-report .analytics-charts { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin-top: 14px; }
+.public-report .achievement-card { padding: 12px; display: flex; gap: 10px; border: 1px solid #34414a; border-radius: 12px; }
+.public-report .achievement-mark, .public-report .achievement-status { color: #7ee787; }
+.public-report .achievement-card p, .public-report .chart-description { color: #aab7c4; font-size: 13px; }
+.public-report .chart-area { height: 210px; min-width: 0; }
+.public-report .public-repositories { list-style: none; padding: 0; margin: 12px 0 0; }
+.public-repositories li { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid #34414a; padding: 12px 0; }
+.public-repositories a { color: #9ce7aa; font-weight: 650; }
+.public-repositories p, .public-repositories span { color: #aab7c4; font-size: 13px; }
+@media (max-width: 700px) {
+  .public-report .score-breakdown, .public-report .achievement-grid, .public-report .analytics-charts { grid-template-columns: 1fr; }
+  .public-identity .share-control { margin-left: 0; }
+}
