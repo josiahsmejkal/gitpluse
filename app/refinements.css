@@ -219,3 +219,5 @@ body:has(.pulse-grid)::before { display: none; }
 }
 .github-button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: #238636; color: white; }
 .github-button:hover { background: #2ea043; }
+.public-score-row { padding: 10px 0; border-bottom: 1px solid #34414a; }
+.public-score-row p { margin: 3px 0; }
