@@ -31,7 +31,7 @@ export function PulseGrid() {
       const pen = sample.getContext("2d");
       if (pen) {
         const gap = Math.max(1, Math.round(tile * .1));
-        pen.fillStyle = "#151d23";
+        pen.fillStyle = document.documentElement.dataset.theme === "light" ? "#dce7df" : "#151d23";
         pen.beginPath();
         pen.roundRect(1, 1, tile - gap - 1, tile - gap - 1, Math.max(2, tile * .18));
         pen.fill();
@@ -49,7 +49,8 @@ export function PulseGrid() {
       const elapsed = (now - start) / 1000;
       const motion = !reduced.matches;
       c.clearRect(0, 0, width, height);
-      c.fillStyle = "#10161c";
+      const light = document.documentElement.dataset.theme === "light";
+      c.fillStyle = light ? "#edf3ee" : "#10161c";
       c.fillRect(0, 0, width, height);
       c.save();
       c.translate(0, -offset);
@@ -69,7 +70,7 @@ export function PulseGrid() {
           const pulse = motion ? Math.pow((1 + Math.sin(elapsed * (0.65 + seed * 1.2) + phase)) / 2, 4) : seed;
           const intensity = Math.min(1, pulse * (.10 + .58 * edge) + edge * .07);
           if (intensity < .035) continue;
-          c.fillStyle = `rgba(57, 211, 83, ${intensity.toFixed(3)})`;
+          c.fillStyle = `rgba(${light ? "35, 134, 54" : "57, 211, 83"}, ${intensity.toFixed(3)})`;
           if (intensity > .62) {
             c.shadowColor = `rgba(57, 211, 83, ${(intensity * .45).toFixed(3)})`;
             c.shadowBlur = 5;
@@ -104,11 +105,14 @@ export function PulseGrid() {
     window.addEventListener("resize", resize);
     window.addEventListener("scroll", refresh, { passive: true });
     reduced.addEventListener("change", motionChanged);
+    const themeObserver = new MutationObserver(resize);
+    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("resize", resize);
       window.removeEventListener("scroll", refresh);
       reduced.removeEventListener("change", motionChanged);
+      themeObserver.disconnect();
     };
   }, []);
   return <canvas ref={ref} className="pulse-grid" aria-hidden="true"/>;
