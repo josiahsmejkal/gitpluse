@@ -7,7 +7,7 @@ import { Copy } from "@/components/badge/copy-markdown";
 import { ShareButton } from "@/components/profile/share-button";
 import { PulseScoreCard } from "@/components/dashboard/pulse-score-card";
 import { Achievements } from "@/components/dashboard/achievements";
-import { AnalyticsCharts } from "@/components/charts/analytics-charts";
+import { LazyAnalyticsCharts } from "@/components/charts/lazy-analytics-charts";
 import { getPublicPulseProfile } from "@/lib/public-pulse";
 import { PublicGitHubError } from "@/lib/github/github";
 import { getAchievements } from "@/lib/achievements";
@@ -46,7 +46,7 @@ export default async function ProfilePage({ params }: Props) {
     </section>
     <PulseScoreCard result={report}/>
     <Achievements items={getAchievements(user, repositories)}/>
-    <AnalyticsCharts data={buildChartData(repositories)}/>
+    <LazyAnalyticsCharts data={buildChartData(repositories)}/>
     <section className="panel">
       <p className="section-kicker">Repository directory</p><h2>Recent repositories</h2>
       {recent.length ? <ul className="public-repositories">{recent.map(repo => <li key={repo.id}>

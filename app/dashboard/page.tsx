@@ -6,7 +6,7 @@ import { getProfileAnalysis } from "@/lib/profile";
 import { formatNumber } from "@/lib/utils";
 import { DashboardSidebar } from "@/components/dashboard/dashboard-sidebar";
 import { PublicHighlights } from "@/components/dashboard/public-highlights";
-import { AnalyticsCharts } from "@/components/charts/analytics-charts";
+import { LazyAnalyticsCharts } from "@/components/charts/lazy-analytics-charts";
 import { buildChartData } from "@/lib/chart-data";
 import { evaluateProfileHealth } from "@/lib/profile-health";
 import { calculatePulseScore } from "@/lib/pulse-score";
@@ -77,7 +77,7 @@ function renderDashboard(data: Awaited<ReturnType<typeof getProfileAnalysis>>, u
 
         <RepositoryInsights repositories={repositories} analysis={analysis} />
         <PublicHighlights username={profile.login} repositories={repositories} />
-        <AnalyticsCharts data={buildChartData(repositories)} />
+        <LazyAnalyticsCharts data={buildChartData(repositories)} />
 
         <section className="dashboard-two-column">
           <ProfileHealth {...evaluateProfileHealth(profile, repositories)} />
