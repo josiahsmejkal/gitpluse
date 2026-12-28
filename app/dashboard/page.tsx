@@ -9,6 +9,8 @@ import { PublicHighlights } from "@/components/dashboard/public-highlights";
 import { AnalyticsCharts } from "@/components/charts/analytics-charts";
 import { buildChartData } from "@/lib/chart-data";
 import { evaluateProfileHealth } from "@/lib/profile-health";
+import { calculatePulseScore } from "@/lib/pulse-score";
+import { PulseScoreCard } from "@/components/dashboard/pulse-score-card";
 import { DashboardHeader } from "@/components/dashboard/dashboard-header";
 import { ProfileCard } from "@/components/profile/profile-card";
 import { ProfileHealth } from "@/components/profile/profile-health";
@@ -60,6 +62,7 @@ function renderDashboard(data: Awaited<ReturnType<typeof getProfileAnalysis>>, u
       <div className="dashboard-main">
         <DashboardHeader username={username} />
         <ProfileCard profile={profile} />
+        <PulseScoreCard result={calculatePulseScore(profile, repositories)} />
 
         <section className="stats-grid" aria-label="Repository statistics">
           <StatCard label="Repositories" value={formatNumber(analysis.totalRepositories)} detail="Public repositories" />

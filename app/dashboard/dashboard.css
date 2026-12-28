@@ -181,3 +181,13 @@
 .health-suggestions h3 { font-size: 14px; font-weight: 700; color: #a5d6ac; }
 .health-suggestions ul { margin: 8px 0 0; padding-left: 18px; color: #c1cbd5; font-size: 13px; line-height: 1.6; }
 .health-note { font-size: 12px; margin-top: 12px; }
+.score-total { display: flex; align-items: baseline; gap: 5px; white-space: nowrap; }
+.score-total strong { color: #7ee787; font-size: 38px; line-height: 1; letter-spacing: -.06em; }
+.score-total span { color: #aab7c4; font-size: 13px; }
+.score-total b { margin-left: 8px; padding: 4px 9px; border: 1px solid #34533d; border-radius: 8px; color: #a8efb5; background: #20372a; }
+.score-breakdown { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+.score-row { display: flex; justify-content: space-between; gap: 5px; font-size: 13px; }
+.score-row span, .score-breakdown p { color: #aab7c4; font-size: 12px; }
+.score-breakdown .health-bar { margin: 8px 0; }
+@media (max-width: 1000px) { .score-breakdown { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 550px) { .score-breakdown { grid-template-columns: 1fr; } }
