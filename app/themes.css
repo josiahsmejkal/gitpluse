@@ -1,4 +1,13 @@
 .settings-panel { max-width: 650px; }
+.skip-link { position: fixed; top: 8px; left: 8px; z-index: 100; padding: 10px 16px; border-radius: 8px; background: #e6edf3; color: #10161c; transform: translateY(-150%); }
+.skip-link:focus { transform: translateY(0); }
+.chart-data { margin-top: 12px; font-size: 13px; }
+.chart-data summary { cursor: pointer; color: #83c8ff; }
+.chart-data table { width: 100%; margin-top: 8px; border-collapse: collapse; text-align: left; }
+.chart-data th, .chart-data td { padding: 5px 8px; border-bottom: 1px solid var(--line); }
+html[data-theme="light"] .chart-data summary { color: #175d9b; }
+:where(main):focus { outline: none; }
+:where(select, summary, [role="option"]):focus-visible { outline: 2px solid #39d353; outline-offset: 3px; }
 .profile-loading { padding-top: 48px; }
 .error-actions { display: flex; align-items: center; gap: 16px; }
 .theme-options { display: grid; gap: 10px; border: 0; padding: 0; margin: 0; }

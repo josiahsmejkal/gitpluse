@@ -59,7 +59,7 @@ export function GlobalSearch({ compact = false }: { compact?: boolean }) {
     onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false); }}>
     <form className="search" onSubmit={event => { event.preventDefault(); if (active >= 0 && options[active]) visit(options[active]); else if (q) visit(q); }}>
       <input aria-label="Search GitHub users" role="combobox" aria-autocomplete="list" aria-expanded={open}
-        aria-controls={id} aria-activedescendant={active >= 0 ? `${id}-${active}` : undefined}
+        aria-controls={open ? id : undefined} aria-activedescendant={open && active >= 0 ? `${id}-${active}` : undefined}
         placeholder="Search GitHub users" value={query}
         onFocus={() => { setRecent(readRecent()); setOpen(true); }}
         onChange={event => {
@@ -70,7 +70,7 @@ export function GlobalSearch({ compact = false }: { compact?: boolean }) {
         onKeyDown={event => {
           if (event.key === "Escape") { setOpen(false); setActive(-1); }
           if (event.key === "ArrowDown" && options.length) { event.preventDefault(); setOpen(true); setActive(index => (index + 1) % options.length); }
-          if (event.key === "ArrowUp" && options.length) { event.preventDefault(); setActive(index => (index - 1 + options.length) % options.length); }
+          if (event.key === "ArrowUp" && options.length) { event.preventDefault(); setOpen(true); setActive(index => index < 0 ? options.length - 1 : (index - 1 + options.length) % options.length); }
         }}/>
       <button className="primary" type="submit">Search</button>
     </form>
@@ -78,7 +78,7 @@ export function GlobalSearch({ compact = false }: { compact?: boolean }) {
       {!q && recent.length > 0 && <p>Recent searches</p>}
       {loading && q ? <p role="status">Searching…</p> : message && q ? <p role="status">{message}</p> : null}
       <div id={id} role="listbox" aria-label={q ? "GitHub users" : "Recent searches"}>
-        {options.map((name, index) => <button type="button" role="option" aria-selected={active === index}
+        {options.map((name, index) => <button type="button" role="option" tabIndex={-1} aria-selected={active === index}
           id={`${id}-${index}`} key={name} onMouseDown={event => event.preventDefault()} onClick={() => visit(name)}>
           {q && users[index]?.avatar_url && <Image src={users[index].avatar_url} alt="" width={25} height={25}/>}
           <span>@{name}</span>

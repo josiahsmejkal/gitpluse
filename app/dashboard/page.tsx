@@ -40,7 +40,7 @@ export default async function DashboardPage() {
         ? error.message
         : "GitHub profile analysis could not be loaded.";
     return (
-      <main className="dashboard-shell">
+      <main className="dashboard-shell" id="main-content" tabIndex={-1}>
         <DashboardSidebar username={username} />
         <div className="dashboard-main">
           <section className="dashboard-error" role="alert">
@@ -59,7 +59,7 @@ function renderDashboard(data: Awaited<ReturnType<typeof getProfileAnalysis>>, u
   const { profile, repositories, analysis } = data;
 
   return (
-    <main className="dashboard-shell">
+    <main className="dashboard-shell" id="main-content" tabIndex={-1}>
       <DashboardSidebar username={username} />
       <div className="dashboard-main">
         <DashboardHeader username={username} />

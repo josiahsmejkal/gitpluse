@@ -30,12 +30,12 @@ export default async function ProfilePage({ params }: Props) {
   try { report = await getPublicPulseProfile(username); }
   catch (error) {
     if (error instanceof PublicGitHubError && [400, 404].includes(error.status)) notFound();
-    return <div className="shell"><Nav/><main className="profile"><h1>GitHub is temporarily unavailable</h1>
+    return <div className="shell"><Nav/><main className="profile" id="main-content" tabIndex={-1}><h1>GitHub is temporarily unavailable</h1>
       <p className="muted">Please try again later.</p><Link href="/">Return home</Link></main></div>;
   }
   const { user, repositories } = report;
   const recent = [...repositories].sort((a, b) => Date.parse(b.updated_at) - Date.parse(a.updated_at)).slice(0, 10);
-  return <div className="shell"><Nav/><main className="public-report">
+  return <div className="shell"><Nav/><main className="public-report" id="main-content" tabIndex={-1}>
     <section className="card public-identity">
       <Image className="avatar" src={user.avatar_url} alt="" width={88} height={88}/>
       <div><p className="section-kicker">Public profile</p><h1>{user.name || user.login}</h1>

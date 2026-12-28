@@ -7,7 +7,7 @@ export default function Home() {
   return <div className="landing">
     <div className="landing-stage">
       <header className="landing-nav"><Brand/><a href="#how-it-works">How it works</a></header>
-      <main className="landing-hero">
+      <main className="landing-hero" id="main-content" tabIndex={-1}>
         <PixelWordmark/>
         <h1>See your GitHub activity<br className="desktop-break"/> at a glance.</h1>
         <p className="landing-lead">Turn your public GitHub profile into a dynamic badge for your README, with a transparent score you can explore.</p>
