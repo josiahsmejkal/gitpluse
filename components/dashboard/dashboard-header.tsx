@@ -5,8 +5,11 @@ export function DashboardHeader({ username }: { username: string }) {
       <h1>Developer overview</h1>
       <p className="dashboard-description">Your GitHub profile and repository insights in one place.</p>
     </div>
-    <a className="dashboard-profile-link" href={`/u/${encodeURIComponent(username)}`}>
-      Public profile <span aria-hidden="true">↗</span>
-    </a>
+    <div className="dashboard-heading-actions"><GlobalSearch compact/>
+      <a className="dashboard-profile-link" href={`/u/${encodeURIComponent(username)}`}>
+        Public profile <span aria-hidden="true">↗</span>
+      </a>
+    </div>
   </header>;
 }
+import { GlobalSearch } from "@/components/search/global-search";
