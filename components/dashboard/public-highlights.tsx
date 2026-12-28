@@ -20,7 +20,7 @@ export async function PublicHighlights({ username, repositories }: {
       {organizations === null ? <p className="empty-copy">Organization data is temporarily unavailable.</p> :
         organizations.length ? <div className="organization-list">{organizations.map(org =>
           <a href={`https://github.com/${encodeURIComponent(org.login)}`} key={org.login}>
-            <img src={org.avatar_url} alt="" width="26" height="26"/>{org.login}
+            <Image src={org.avatar_url} alt="" width={26} height={26}/>{org.login}
           </a>)}</div> : <p className="empty-copy">No public organizations listed.</p>}
     </article>
     <article className="panel">
@@ -34,3 +34,4 @@ export async function PublicHighlights({ username, repositories }: {
     </article>
   </section>;
 }
+import Image from "next/image";

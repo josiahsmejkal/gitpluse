@@ -4,7 +4,7 @@ import { formatDate, formatNumber } from "@/lib/utils";
 export function ProfileCard({ profile }: { profile: GitHubProfile }) {
   return (
     <article className="profile-card" id="overview">
-      <img
+      <Image
         className="profile-avatar"
         src={profile.avatar_url}
         alt={`${profile.name ?? profile.login} avatar`}
@@ -33,3 +33,4 @@ export function ProfileCard({ profile }: { profile: GitHubProfile }) {
     </article>
   );
 }
+import Image from "next/image";

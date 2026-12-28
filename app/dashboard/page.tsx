@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
 import { GitHubApiError } from "@/lib/github";
@@ -5,6 +6,8 @@ import { getProfileAnalysis } from "@/lib/profile";
 import { formatNumber } from "@/lib/utils";
 import { DashboardSidebar } from "@/components/dashboard/dashboard-sidebar";
 import { PublicHighlights } from "@/components/dashboard/public-highlights";
+import { AnalyticsCharts } from "@/components/charts/analytics-charts";
+import { buildChartData } from "@/lib/chart-data";
 import { DashboardHeader } from "@/components/dashboard/dashboard-header";
 import { ProfileCard } from "@/components/profile/profile-card";
 import { ProfileHealth } from "@/components/profile/profile-health";
@@ -25,36 +28,7 @@ export default async function DashboardPage() {
 
   try {
     const data = await getProfileAnalysis(username, session.user.accessToken);
-    const { profile, repositories, analysis, health } = data;
-
-    return (
-      <main className="dashboard-shell">
-        <DashboardSidebar username={username} />
-        <div className="dashboard-main">
-          <DashboardHeader username={username} />
-          <ProfileCard profile={profile} />
-
-          <section className="stats-grid" aria-label="Repository statistics">
-            <StatCard label="Repositories" value={formatNumber(analysis.totalRepositories)} detail="Public repositories" />
-            <StatCard label="Total stars" value={formatNumber(analysis.totalStars)} detail="Across repositories" />
-            <StatCard label="Total forks" value={formatNumber(analysis.totalForks)} detail="Across repositories" />
-            <StatCard label="Average stars" value={analysis.averageStars.toFixed(1)} detail="Per repository" />
-            <StatCard label="Average forks" value={analysis.averageForks.toFixed(1)} detail="Per repository" />
-          </section>
-
-          <RepositoryInsights repositories={repositories} analysis={analysis} />
-          <PublicHighlights username={profile.login} repositories={repositories} />
-
-          <section className="dashboard-two-column">
-            <ProfileHealth {...health} />
-            <LanguageList languages={analysis.languages} />
-          </section>
-
-          <RepositoryTable repositories={repositories} />
-          <ActivityPanel repositories={repositories} />
-        </div>
-      </main>
-    );
+    return renderDashboard(data, username);
   } catch (error) {
     const message =
       error instanceof GitHubApiError
@@ -68,10 +42,44 @@ export default async function DashboardPage() {
             <p className="section-kicker">Analysis unavailable</p>
             <h1>Unable to load profile data</h1>
             <p>{message}</p>
-            <a className="secondary" href="/dashboard">Try again</a>
+            <Link className="secondary" href="/dashboard">Try again</Link>
           </section>
         </div>
       </main>
     );
   }
+}
+
+function renderDashboard(data: Awaited<ReturnType<typeof getProfileAnalysis>>, username: string) {
+  const { profile, repositories, analysis, health } = data;
+
+  return (
+    <main className="dashboard-shell">
+      <DashboardSidebar username={username} />
+      <div className="dashboard-main">
+        <DashboardHeader username={username} />
+        <ProfileCard profile={profile} />
+
+        <section className="stats-grid" aria-label="Repository statistics">
+          <StatCard label="Repositories" value={formatNumber(analysis.totalRepositories)} detail="Public repositories" />
+          <StatCard label="Total stars" value={formatNumber(analysis.totalStars)} detail="Across repositories" />
+          <StatCard label="Total forks" value={formatNumber(analysis.totalForks)} detail="Across repositories" />
+          <StatCard label="Average stars" value={analysis.averageStars.toFixed(1)} detail="Per repository" />
+          <StatCard label="Average forks" value={analysis.averageForks.toFixed(1)} detail="Per repository" />
+        </section>
+
+        <RepositoryInsights repositories={repositories} analysis={analysis} />
+        <PublicHighlights username={profile.login} repositories={repositories} />
+        <AnalyticsCharts data={buildChartData(repositories)} />
+
+        <section className="dashboard-two-column">
+          <ProfileHealth {...health} />
+          <LanguageList languages={analysis.languages} />
+        </section>
+
+        <RepositoryTable repositories={repositories} />
+        <ActivityPanel repositories={repositories} />
+      </div>
+    </main>
+  );
 }

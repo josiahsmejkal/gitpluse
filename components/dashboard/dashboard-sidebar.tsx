@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { LogoutButton } from "@/components/auth/logout-button";
 import { PulseMark } from "@/components/ui/brand";
 
@@ -11,10 +12,10 @@ const navigation = [
 export function DashboardSidebar({ username }: { username?: string }) {
   return (
     <aside className="dashboard-sidebar" aria-label="Dashboard navigation">
-      <a className="dashboard-brand" href="/">
+      <Link className="dashboard-brand" href="/">
         <span className="dashboard-brand-mark"><PulseMark /></span>
         <span>GitPulse</span>
-      </a>
+      </Link>
       <nav className="dashboard-nav">
         {navigation.map(({ label, href, icon }, index) =>
           <a key={label} className={`dashboard-nav-item${index === 0 ? " active" : ""}`} href={href} aria-current={index === 0 ? "page" : undefined}>

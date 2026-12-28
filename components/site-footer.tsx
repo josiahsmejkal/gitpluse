@@ -1,10 +1,11 @@
+import Link from "next/link";
 import { Dock } from "@/components/dock";
 import { authorUrl } from "@/lib/site-links";
 export function SiteFooter() {
   return <footer className="site-footer">
     <div className="footer-inner">
       <Dock/>
-      <div className="footer-links"><nav aria-label="Footer"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/support">Support</a></nav>
+      <div className="footer-links"><nav aria-label="Footer"><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link><Link href="/support">Support</Link></nav>
         <p>Made by <a href={authorUrl}>josiahsmejkal</a><br/>Not made or endorsed by GitHub.</p>
       </div>
     </div>

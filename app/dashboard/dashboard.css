@@ -171,3 +171,9 @@
 .organization-list a { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px 4px 4px; border: 1px solid #34473a; border-radius: 20px; font-size: 13px; }
 .organization-list img { border-radius: 50%; }
 @media (max-width: 900px) { .public-highlights { grid-template-columns: 1fr; } }
+.analytics-charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.dashboard-shell .chart-panel { min-width: 0; }
+.chart-panel h2 { margin: 5px 0; font-size: 21px; font-weight: 750; letter-spacing: -.035em; }
+.chart-description { margin: 0 0 12px; color: #aab7c4; font-size: 13px; }
+.chart-area { height: 220px; min-width: 0; }
+@media (max-width: 700px) { .analytics-charts { grid-template-columns: 1fr; } }
