@@ -29,14 +29,21 @@ export function renderBadge(score: number, theme: BadgeTheme = "dark") {
   const p = palettes[theme];
   const value = Math.max(0, Math.min(100, Math.round(Number.isFinite(score) ? score : 0)));
   const number = String(value);
-  const pixel = (x: number, y: number, size: number, color: string) =>
-    `<rect x="${x}" y="${y}" width="${size}" height="${size}" rx="1" fill="${color}"/>`;
+  const pixel = (x: number, y: number, size: number, color: string) => {
+    const delay = ((x + y * 2) / 1000).toFixed(3);
+    return `<rect x="${x}" y="${y}" width="${size}" height="${size}" rx="1" fill="${color}"><animate attributeName="opacity" from=".15" to="1" dur=".3s" begin="${delay}s" fill="freeze"/></rect>`;
+  };
   const mark = ["00000001", "00000010", "10000100", "01001000", "00110000"]
     .flatMap((row, y) => [...row].map((bit, x) => bit === "1" ? pixel(19 + x * 6, 27 + y * 6, 5, p.accent) : "")).join("");
   const scoreStart = 407 - number.length * 35;
   const scorePixels = [...number].map((digit, index) => digits[digit]
     .flatMap((row, y) => [...row].map((bit, x) => bit === "1"
       ? pixel(scoreStart + index * 35 + x * 6, 21 + y * 7, 5, p.accent) : "")).join("")).join("");
+  const denominator = ["0001", "0001", "0010", "0010", "0100", "0100", "1000"]
+    .flatMap((row, y) => [...row].map((bit, x) => bit === "1" ? pixel(418 + x * 3, 49 + y * 3, 2.3, p.muted) : "")).join("")
+    + [..."100"].map((digit, index) => digits[digit].flatMap((row, y) =>
+      [...row].map((bit, x) => bit === "1" ? pixel(432 + index * 15 + x * 2.8, 49 + y * 3, 2.3, p.muted) : "")
+    ).join("")).join("");
   const bar = Array.from({ length: 24 }, (_, index) =>
     `<g opacity="${index < Math.round(value / 100 * 24) ? 1 : .22}">${pixel(89 + index * 6, 47, 5, p.accent)}</g>`).join("");
   return `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="92" viewBox="0 0 480 92" role="img" aria-label="GitPulse score ${value} out of 100">
@@ -45,5 +52,5 @@ export function renderBadge(score: number, theme: BadgeTheme = "dark") {
 <rect x="1" y="1" width="478" height="90" rx="15" fill="none" stroke="${p.border}"/>
 ${mark}<g font-family="Verdana,Arial,sans-serif"><text x="89" y="32" font-size="18" font-weight="bold" fill="${p.text}">GitPulse</text>
 <text x="89" y="72" font-size="12" fill="${p.muted}">${p.label}</text>${bar}${scorePixels}
-<text x="419" y="68" font-size="13" fill="${p.muted}">/100</text></g></svg>`;
+${denominator}</g></svg>`;
 }
