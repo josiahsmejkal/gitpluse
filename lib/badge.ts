@@ -29,20 +29,20 @@ export function renderBadge(score: number, theme: BadgeTheme = "dark") {
   const p = palettes[theme];
   const value = Math.max(0, Math.min(100, Math.round(Number.isFinite(score) ? score : 0)));
   const number = String(value);
-  const pixel = (x: number, y: number, size: number, color: string) => {
-    const delay = ((x + y * 2) / 1000).toFixed(3);
-    return `<rect x="${x}" y="${y}" width="${size}" height="${size}" rx="1" fill="${color}"><animate attributeName="opacity" from=".15" to="1" dur=".3s" begin="${delay}s" fill="freeze"/></rect>`;
+  // Every illuminated square uses the same coordinates and shape as the grid.
+  const cell = (column: number, row: number) => {
+    const delay = ((column + row * 3) / 100).toFixed(2);
+    return `<rect x="${column * 8 + 1}" y="${row * 8 + 1}" width="6" height="6" rx="1.4" fill="${p.accent}"><animate attributeName="opacity" from=".2" to="1" dur=".3s" begin="${delay}s" fill="freeze"/></rect>`;
   };
   const mark = ["00000001", "00000010", "10000100", "01001000", "00110000"]
-    .flatMap((row, y) => [...row].map((bit, x) => bit === "1" ? pixel(19 + x * 7, 41 + y * 7, 5.5, p.accent) : "")).join("");
-  const scoreStart = 424 - number.length * 36;
+    .flatMap((row, y) => [...row].map((bit, x) => bit === "1" ? cell(2 + x, 5 + y) : "")).join("");
+  const scoreStart = 54 - number.length * 6;
   const scorePixels = [...number].map((digit, index) => digits[digit]
     .flatMap((row, y) => [...row].map((bit, x) => bit === "1"
-      ? pixel(scoreStart + index * 36 + x * 6.5, 31 + y * 8, 5.5, p.accent) : "")).join("")).join("");
-  const bar = Array.from({ length: 24 }, (_, index) =>
-    `<g opacity="${index < Math.round(value / 100 * 24) ? 1 : .22}">${pixel(89 + index * 7, 56, 5.5, p.accent)}</g>`).join("");
+      ? cell(scoreStart + index * 6 + x, 4 + y) : "")).join("")).join("");
+  const bar = Array.from({ length: Math.round(value / 100 * 22) }, (_, index) => cell(11 + index, 7)).join("");
   return `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="116" viewBox="0 0 480 116" role="img" aria-label="GitPulse score ${value} out of 100">
-<defs><pattern id="grid" width="9" height="9" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="6" height="6" rx="1.4" fill="${p.border}" opacity=".42"/></pattern><clipPath id="frame"><rect x="1" y="1" width="478" height="114" rx="15"/></clipPath></defs>
+<defs><pattern id="grid" width="8" height="8" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="6" height="6" rx="1.4" fill="${p.border}" opacity=".42"/></pattern><clipPath id="frame"><rect x="1" y="1" width="478" height="114" rx="15"/></clipPath></defs>
 <g clip-path="url(#frame)"><rect width="480" height="116" fill="${p.background}"/><rect width="480" height="116" fill="url(#grid)"/></g>
 <rect x="1" y="1" width="478" height="114" rx="15" fill="none" stroke="${p.border}"/>
 ${mark}<g font-family="Arial,Helvetica,sans-serif"><text x="89" y="42" font-size="18" font-weight="bold" fill="${p.text}">GitPulse</text>
