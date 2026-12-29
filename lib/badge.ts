@@ -36,17 +36,21 @@ export function renderBadge(score: number, theme: BadgeTheme = "dark") {
     const delay = ((column + row * 3) / 100).toFixed(2);
     return `<rect x="${column * 8 + 1}" y="${row * 8 + 1}" width="6" height="6" rx="1.4" fill="${p.accent}"><animate attributeName="opacity" from=".2" to="1" dur=".3s" begin="${delay}s" fill="freeze"/></rect>`;
   };
-  const mark = pulseMarkPixels.map(([x, y]) => cell(1 + x, 4 + y)).join("");
+  const mark = pulseMarkPixels.map(([x, y]) => cell(2 + x, 4 + y)).join("");
   const scoreStart = 54 - number.length * 6;
   const scorePixels = [...number].map((digit, index) => digits[digit]
     .flatMap((row, y) => [...row].map((bit, x) => bit === "1"
       ? cell(scoreStart + index * 6 + x, 4 + y) : "")).join("")).join("");
-  const bar = Array.from({ length: Math.round(value / 100 * 22) }, (_, index) => cell(11 + index, 7)).join("");
+  const filled = Math.round(value / 100 * 20);
+  const bar = Array.from({ length: 20 }, (_, index) => index < filled
+    ? cell(13 + index, 7)
+    : `<rect x="${(13 + index) * 8 + 1}" y="57" width="6" height="6" rx="1.4" fill="${p.accent}" opacity=".18"/>`
+  ).join("");
   return `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="116" viewBox="0 0 480 116" role="img" aria-label="GitPulse score ${value} out of 100">
-<defs><pattern id="grid" width="8" height="8" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="6" height="6" rx="1.4" fill="${p.border}" opacity=".42"/></pattern><clipPath id="frame"><rect x="1" y="1" width="478" height="114" rx="15"/></clipPath></defs>
-<g clip-path="url(#frame)"><rect width="480" height="116" fill="${p.background}"/><rect width="480" height="116" fill="url(#grid)"/></g>
+<defs><pattern id="grid" width="8" height="8" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="6" height="6" rx="1.4" fill="${p.border}" opacity=".24"/></pattern><clipPath id="frame"><rect x="1" y="1" width="478" height="114" rx="15"/></clipPath><linearGradient id="surface" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${p.background}"/><stop offset="1" stop-color="${p.border}" stop-opacity=".65"/></linearGradient></defs>
+<g clip-path="url(#frame)"><rect width="480" height="116" fill="${p.background}"/><rect width="480" height="116" fill="url(#surface)" opacity=".35"/><rect width="480" height="116" fill="url(#grid)"/></g>
 <rect x="1" y="1" width="478" height="114" rx="15" fill="none" stroke="${p.border}"/>
-${mark}<g font-family="Arial,Helvetica,sans-serif"><text x="89" y="42" font-size="18" font-weight="bold" fill="${p.text}">GitPulse</text>
-<text x="89" y="82" font-size="13" fill="${p.muted}">${p.label}</text>${bar}${scorePixels}
+${mark}<g font-family="Arial,Helvetica,sans-serif"><text x="105" y="42" font-size="18" font-weight="bold" fill="${p.text}">GitPulse</text>
+<text x="105" y="82" font-size="13" fill="${p.muted}">${p.label}</text>${bar}${scorePixels}
 <text x="435" y="84" font-size="13" fill="${p.muted}">/100</text></g></svg>`;
 }
