@@ -34,23 +34,18 @@ export function renderBadge(score: number, theme: BadgeTheme = "dark") {
     return `<rect x="${x}" y="${y}" width="${size}" height="${size}" rx="1" fill="${color}"><animate attributeName="opacity" from=".15" to="1" dur=".3s" begin="${delay}s" fill="freeze"/></rect>`;
   };
   const mark = ["00000001", "00000010", "10000100", "01001000", "00110000"]
-    .flatMap((row, y) => [...row].map((bit, x) => bit === "1" ? pixel(19 + x * 6, 27 + y * 6, 5, p.accent) : "")).join("");
-  const scoreStart = 407 - number.length * 35;
+    .flatMap((row, y) => [...row].map((bit, x) => bit === "1" ? pixel(19 + x * 7, 41 + y * 7, 5.5, p.accent) : "")).join("");
+  const scoreStart = 424 - number.length * 36;
   const scorePixels = [...number].map((digit, index) => digits[digit]
     .flatMap((row, y) => [...row].map((bit, x) => bit === "1"
-      ? pixel(scoreStart + index * 35 + x * 6, 21 + y * 7, 5, p.accent) : "")).join("")).join("");
-  const denominator = ["0001", "0001", "0010", "0010", "0100", "0100", "1000"]
-    .flatMap((row, y) => [...row].map((bit, x) => bit === "1" ? pixel(418 + x * 3, 49 + y * 3, 2.3, p.muted) : "")).join("")
-    + [..."100"].map((digit, index) => digits[digit].flatMap((row, y) =>
-      [...row].map((bit, x) => bit === "1" ? pixel(432 + index * 15 + x * 2.8, 49 + y * 3, 2.3, p.muted) : "")
-    ).join("")).join("");
+      ? pixel(scoreStart + index * 36 + x * 6.5, 31 + y * 8, 5.5, p.accent) : "")).join("")).join("");
   const bar = Array.from({ length: 24 }, (_, index) =>
-    `<g opacity="${index < Math.round(value / 100 * 24) ? 1 : .22}">${pixel(89 + index * 6, 47, 5, p.accent)}</g>`).join("");
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="92" viewBox="0 0 480 92" role="img" aria-label="GitPulse score ${value} out of 100">
-<defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="7" height="7" rx="1.5" fill="${p.border}" opacity=".42"/></pattern><clipPath id="frame"><rect x="1" y="1" width="478" height="90" rx="15"/></clipPath></defs>
-<g clip-path="url(#frame)"><rect width="480" height="92" fill="${p.background}"/><rect width="480" height="92" fill="url(#grid)"/></g>
-<rect x="1" y="1" width="478" height="90" rx="15" fill="none" stroke="${p.border}"/>
-${mark}<g font-family="Verdana,Arial,sans-serif"><text x="89" y="32" font-size="18" font-weight="bold" fill="${p.text}">GitPulse</text>
-<text x="89" y="72" font-size="12" fill="${p.muted}">${p.label}</text>${bar}${scorePixels}
-${denominator}</g></svg>`;
+    `<g opacity="${index < Math.round(value / 100 * 24) ? 1 : .22}">${pixel(89 + index * 7, 56, 5.5, p.accent)}</g>`).join("");
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="116" viewBox="0 0 480 116" role="img" aria-label="GitPulse score ${value} out of 100">
+<defs><pattern id="grid" width="9" height="9" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="6" height="6" rx="1.4" fill="${p.border}" opacity=".42"/></pattern><clipPath id="frame"><rect x="1" y="1" width="478" height="114" rx="15"/></clipPath></defs>
+<g clip-path="url(#frame)"><rect width="480" height="116" fill="${p.background}"/><rect width="480" height="116" fill="url(#grid)"/></g>
+<rect x="1" y="1" width="478" height="114" rx="15" fill="none" stroke="${p.border}"/>
+${mark}<g font-family="Arial,Helvetica,sans-serif"><text x="89" y="42" font-size="18" font-weight="bold" fill="${p.text}">GitPulse</text>
+<text x="89" y="82" font-size="13" fill="${p.muted}">${p.label}</text>${bar}${scorePixels}
+<text x="435" y="84" font-size="13" fill="${p.muted}">/100</text></g></svg>`;
 }

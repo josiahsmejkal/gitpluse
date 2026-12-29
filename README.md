@@ -4,10 +4,10 @@ Explore public GitHub activity, understand a transparent score, and embed a dyna
 
 ## Get started
 
-1. Open GitPulse and use the public username search. For example, search for `octocat`.
-2. Open the matching profile to view its score, category breakdown, achievements, and repository charts.
-3. To add a badge to your own profile, search for your GitHub username and open your report.
-4. In the badge preview, copy the Markdown.
+1. Sign in with GitHub to open your GitPulse dashboard.
+2. Explore your score, category breakdown, achievements, and repository charts.
+3. Open your public profile from the dashboard to see the badge preview.
+4. Copy the Markdown.
 5. Paste the Markdown into your GitHub profile README and save your changes. The badge links back to your GitPulse report.
 
 For example, a badge for `octocat` looks like this after replacing the domain with your deployed GitPulse address.
@@ -28,7 +28,7 @@ The score summarizes sampled public metadata. It is a useful signal of repositor
 
 ## Who can see your report
 
-Profiles and scores are public. Anyone with a GitHub username can open its GitPulse report or badge URL. Reports use public GitHub data.
+Sign in to view your dashboard. Profile reports and badge URLs remain public and use public GitHub data.
 
 ## Run locally
 

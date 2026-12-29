@@ -15,7 +15,7 @@ export function Copy({ username }: { username: string }) {
   const markdown = `[![GitPulse](${origin}${badgePath})](${origin}/u/${name})`;
 
   return <div className="badge-builder">
-    <div className="badge-preview"><Image src={badgePath} alt="GitPulse badge preview" width={480} height={92} unoptimized/></div>
+    <div className="badge-preview"><Image src={badgePath} alt="GitPulse badge preview" width={480} height={116} unoptimized/></div>
     <pre className="code" style={{ whiteSpace: "pre-wrap" }}>{markdown}</pre>
     <button className="primary" disabled={!origin} onClick={async () => {
       try { await navigator.clipboard.writeText(markdown); setStatus("Copied!"); }
