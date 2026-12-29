@@ -1,3 +1,5 @@
+import { pulseMarkPixels } from "./pulse-mark";
+
 export const badgeThemes = ["dark", "light", "github", "minimal", "neon", "developer"] as const;
 export type BadgeTheme = typeof badgeThemes[number];
 
@@ -34,8 +36,7 @@ export function renderBadge(score: number, theme: BadgeTheme = "dark") {
     const delay = ((column + row * 3) / 100).toFixed(2);
     return `<rect x="${column * 8 + 1}" y="${row * 8 + 1}" width="6" height="6" rx="1.4" fill="${p.accent}"><animate attributeName="opacity" from=".2" to="1" dur=".3s" begin="${delay}s" fill="freeze"/></rect>`;
   };
-  const mark = ["00000001", "00000010", "10000100", "01001000", "00110000"]
-    .flatMap((row, y) => [...row].map((bit, x) => bit === "1" ? cell(2 + x, 5 + y) : "")).join("");
+  const mark = pulseMarkPixels.map(([x, y]) => cell(1 + x, 4 + y)).join("");
   const scoreStart = 54 - number.length * 6;
   const scorePixels = [...number].map((digit, index) => digits[digit]
     .flatMap((row, y) => [...row].map((bit, x) => bit === "1"
