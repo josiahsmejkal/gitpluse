@@ -60,6 +60,6 @@ export default async function ProfilePage({ params }: Props) {
         <a href={repo.html_url}>{repo.name}</a><span title={formatDate(repo.updated_at)}>{formatRelativeDate(repo.updated_at)}</span>
       </li>)}</ul>
     </section>
-    <section className="card"><h2>Embed your badge</h2><p className="muted">Choose a theme and copy the Markdown into your README.</p><Copy username={user.login}/></section>
+    <section className="card"><h2>Embed your badge</h2><p className="muted">Copy the Markdown into your README.</p><Copy username={user.login}/></section>
   </main></div>;
 }

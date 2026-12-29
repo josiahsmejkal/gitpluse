@@ -1,64 +1,80 @@
 # GitPulse
 
-GitPulse turns public GitHub profile metrics into a dynamic SVG badge for a README. The interface is dark-first and works on mobile.
+Explore public GitHub activity, understand a transparent score, and embed a dynamic SVG badge in your README.
+
+## Get started
+
+1. Open GitPulse and use the public username search. For example, search for `octocat`.
+2. Open the matching profile to view its score, category breakdown, achievements, and repository charts.
+3. To add a badge to your own profile, search for your GitHub username and open your report.
+4. In the badge preview, copy the Markdown.
+5. Paste the Markdown into your GitHub profile README and save your changes. The badge links back to your GitPulse report.
+
+For example, a badge for `octocat` looks like this after replacing the domain with your deployed GitPulse address.
+
+```markdown
+[![GitPulse](https://your-domain.example/api/badge/octocat)](https://your-domain.example/u/octocat)
+```
+
+## How it works
+
+GitPulse uses public GitHub profile and repository data to calculate a score from 0 to 100. Each report explains the points earned across profile, repositories, activity, README, and community categories.
+
+Each profile has a dynamic SVG badge and a report explaining the score. Reports also show language distribution, repository trends, and recent repository updates.
+
+## What the score means
+
+The score summarizes sampled public metadata. It is a useful signal of repository activity and profile completeness. It does not establish identity or developer skill. Large accounts may have repositories outside the sample.
+
+## Who can see your report
+
+Profiles and scores are public. Anyone with a GitHub username can open its GitPulse report or badge URL. Reports use public GitHub data.
 
 ## Run locally
 
-Install Node.js 20.9 or newer, then run:
+Use Node.js 20.9 or newer.
 
 ```sh
 npm install
 npm run dev
 ```
 
-Open http://localhost:3000 and enter a GitHub username. The profile page shows the score, its inputs, and a copyable Markdown embed.
+Open [http://localhost:3000](http://localhost:3000). See `.env.example` for optional project configuration. GitHub's public API rate limits can affect searches and reports.
 
-The social dock links to josiahsmejkal's public accounts by default. Its optional social settings are listed in `.env.example`.
+## Badge design
 
-## Scope
+The badge uses a dark contribution grid, a green pixel mark, and a score display. Deploy GitPulse to a public domain before copying the embed into a GitHub README.
 
-This version reads public GitHub REST data without requiring an account. GitHub OAuth, GraphQL and persistent verification records are not implemented. A score describes public activity and repository metadata and does not establish identity or developer skill. GitHub's anonymous API limits can affect availability.
-
-## Score
-
-The score is rounded to the nearest integer and capped at 100.
-
-- Public repositories: two points each, up to 40.
-- Account age: four points per year, up to 20.
-- License coverage: fraction of sampled original repositories with a license, times 20.
-- Stars: one point per star on sampled original repositories, up to 20.
-
-The sample contains up to 100 recently updated public repositories, excluding forks. Data is cached for 15 minutes. The displayed analysis date is the current UTC date.
+```markdown
+[![GitPulse](https://your-domain.example/api/badge/username)](https://your-domain.example/u/username)
+```
 
 ## Routes
 
-- `/u/{username}` displays a public profile. Existing `/{username}` links redirect there.
-- `/api/profile/{username}` returns the public profile report as JSON.
-- `/api/badge/{username}` returns an SVG image.
+- `/u/{username}` displays a public profile report.
+- `/api/profile/{username}` returns a public profile report as JSON.
+- `/api/analytics/{username}` returns public analytics.
+- `/api/badge/{username}` returns an SVG badge.
+- `/settings` offers Dark, Light, and System appearance preferences.
 
-The copied embed uses the current site's origin. Deploy to a public domain before adding it to a GitHub README.
-
-## Build and deploy
+## Development
 
 ```sh
+npm run lint
 npm run typecheck
 npm run build
 npm start
 ```
 
-Import the repository into Vercel using the Next.js preset. No environment variables or database are required for the public-data implementation.
+Deploy to Vercel using the Next.js preset. Public data is cached to reduce repeated GitHub API requests.
 
-## Structure
+## Project structure
 
-- `app/` contains pages, layouts and API routes.
-- `components/landing/` contains the homepage search and wordmark.
-- `components/badge/` contains the Markdown copy control.
-- `components/social/` contains the social dock and its motion.
-- `components/effects/` contains the grid and scroll effects.
-- `components/ui/` contains shared branding, document pages and footer.
-- `lib/github.ts`, `lib/score.ts` and `lib/badge.ts` handle public data, scoring and SVG rendering.
-- `lib/profile.ts` combines the public data and score.
-- `public/` contains static assets and `scripts/` contains the PNG export script.
+- `app/` contains pages and API routes.
+- `components/` contains reusable dashboard, chart, badge, and interface components.
+- `lib/github/` contains public GitHub data services.
+- `lib/pulse-score.ts` and `lib/badge.ts` define scoring and SVG rendering.
+- `public/` contains static assets.
 
 ## License
 
