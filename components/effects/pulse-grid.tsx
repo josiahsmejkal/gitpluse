@@ -1,5 +1,7 @@
 "use client";
 import { useEffect, useRef } from "react";
+import { contributionCell, contributionTile } from "@/lib/contribution-cell";
+import { drawWordmark } from "@/lib/wordmark";
 
 function noise(x: number, y: number) {
   let n = Math.imul(x + 101, 374761393) + Math.imul(y + 53, 668265263);
@@ -19,21 +21,22 @@ export function PulseGrid() {
     const start = performance.now();
 
     function resize() {
-      width = window.innerWidth;
-      height = window.innerHeight;
-      tile = Math.round(Math.max(10, Math.min(width * 0.0118, 22)));
+      // Match the displayed canvas size, excluding any scrollbar.
+      width = canvas!.clientWidth || document.documentElement.clientWidth;
+      height = canvas!.clientHeight || window.innerHeight;
+      tile = contributionTile(width);
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas!.width = Math.round(width * dpr);
       canvas!.height = Math.round(height * dpr);
-      ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx!.setTransform(canvas!.width / width, 0, 0, canvas!.height / height, 0, 0);
       const sample = document.createElement("canvas");
       sample.width = sample.height = tile;
       const pen = sample.getContext("2d");
       if (pen) {
-        const gap = Math.max(1, Math.round(tile * .1));
+        const { inset, size, radius } = contributionCell(tile);
         pen.fillStyle = document.documentElement.dataset.theme === "light" ? "#dce7df" : "#151d23";
         pen.beginPath();
-        pen.roundRect(1, 1, tile - gap - 1, tile - gap - 1, Math.max(2, tile * .18));
+        pen.roundRect(inset, inset, size, size, radius);
         pen.fill();
         pattern = ctx!.createPattern(sample, "repeat");
       }
@@ -60,7 +63,7 @@ export function PulseGrid() {
       }
       const columns = Math.ceil(width / tile);
       const rows = Math.ceil((height + offset) / tile);
-      const gap = Math.max(1, Math.round(tile * .1));
+      const { inset, size, radius } = contributionCell(tile);
       for (let row = 0; row < rows; row++) {
         const worldRow = firstRow + row;
         for (let col = 0; col < columns; col++) {
@@ -78,11 +81,13 @@ export function PulseGrid() {
             c.shadowBlur = 0;
           }
           c.beginPath();
-          c.roundRect(col * tile + 1, row * tile + 1, tile - gap - 1, tile - gap - 1, Math.max(2, tile * .18));
+          c.roundRect(col * tile + inset, row * tile + inset, size, size, radius);
           c.fill();
         }
       }
       c.shadowBlur = 0;
+      const wordmark = document.querySelector<HTMLElement>("[data-contribution-wordmark]");
+      if (wordmark) drawWordmark(c, wordmark.getBoundingClientRect(), tile, scroll, firstRow);
       c.restore();
     }
     function tick(now: number) {
@@ -104,6 +109,8 @@ export function PulseGrid() {
     if (!reduced.matches) frame = requestAnimationFrame(tick);
     window.addEventListener("resize", resize);
     window.addEventListener("scroll", refresh, { passive: true });
+    const wordmarkChanged = () => paint(performance.now());
+    window.addEventListener("gitpulse-wordmark-layout", wordmarkChanged);
     reduced.addEventListener("change", motionChanged);
     const themeObserver = new MutationObserver(resize);
     themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
@@ -111,6 +118,7 @@ export function PulseGrid() {
       cancelAnimationFrame(frame);
       window.removeEventListener("resize", resize);
       window.removeEventListener("scroll", refresh);
+      window.removeEventListener("gitpulse-wordmark-layout", wordmarkChanged);
       reduced.removeEventListener("change", motionChanged);
       themeObserver.disconnect();
     };
