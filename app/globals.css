@@ -52,7 +52,7 @@
 
 /* Shared atmosphere and motion */
 :root{--bg:#10161c;--panel:#172027;--muted:#aab7c4;--mint:#39d353;--line:#34414a}
-html{scroll-behavior:smooth}
+html{scroll-behavior:auto}
 body{background:#10161c;isolation:isolate;min-height:100vh}
 body::before{
   --tile:clamp(10px,1.18vw,22px);

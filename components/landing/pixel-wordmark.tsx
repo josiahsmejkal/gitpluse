@@ -27,5 +27,5 @@ export function PixelWordmark() {
 
   return <div ref={frame} data-contribution-wordmark className="pixel-wordmark" role="img" aria-label="GitPluse"
     style={{ position: "relative", left: "50%", transform: "translateX(-50%)",
-      width: "min(calc(100vw - 68px), 1100px)", height: height || 176 }}/>;
+      width: "min(calc(100vw - 32px), 1100px)", height: height || 176 }}/>;
 }

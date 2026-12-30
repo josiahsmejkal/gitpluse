@@ -98,7 +98,10 @@ export function PulseGrid() {
       if (!reduced.matches) frame = requestAnimationFrame(tick);
     }
     function refresh() {
-      if (reduced.matches) paint(performance.now());
+      // Keep the background in step with native scrolling on every scroll frame.
+      const now = performance.now();
+      paint(now);
+      lastPaint = now;
     }
     function motionChanged() {
       cancelAnimationFrame(frame);
