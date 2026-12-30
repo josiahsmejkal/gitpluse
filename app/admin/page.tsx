@@ -23,15 +23,64 @@ export default async function AdminPage() {
       from generate_series(current_date-29,current_date,'1 day') d order by d`,
   ]);
   const value = (row: unknown, key: string) => (row as Record<string, number> | undefined)?.[key] ?? 0;
-  return <main className="document-shell admin-shell"><h1>GitPulse Admin</h1>
-    <section className="admin-grid">
-      {["Total Users","Connected GitHub Accounts","Active Users","Daily Active Users","Monthly Active Users","Total Badge Requests","Daily Badge Requests","Most Viewed Badge","Total Streak Users","README Integrations","Daily Sync Jobs","Successful Syncs","Failed Syncs","Average Sync Time"].map((label,index) => {
-        const values = [value(users[0],"total"),value(users[0],"connected"),value(users[0],"active"),value(users[0],"dau"),value(users[0],"mau"),value(badge[0],"total"),value(badge[0],"today"),badge[0]?.most_viewed ?? "None",value(badge[0],"streak_users"),value(readme[0],"total"),value(sync[0],"today"),value(sync[0],"success"),value(sync[0],"failed"),value(sync[0],"average_ms")];
-        return <article className="panel" key={label}><p>{label}</p><strong>{values[index]}{index===13?" ms":""}</strong></article>;
-      })}
+  const metrics = {
+    users: [
+      { label: "Total Users", value: value(users[0], "total") },
+      { label: "Connected GitHub Accounts", value: value(users[0], "connected") },
+      { label: "Active Users", value: value(users[0], "active") },
+      { label: "Daily Active Users", value: value(users[0], "dau") },
+      { label: "Monthly Active Users", value: value(users[0], "mau") },
+    ],
+    badges: [
+      { label: "Total Badge Requests", value: value(badge[0], "total") },
+      { label: "Daily Badge Requests", value: value(badge[0], "today") },
+      { label: "Most Viewed Badge", value: badge[0]?.most_viewed ?? "None" },
+      { label: "Total Streak Users", value: value(badge[0], "streak_users") },
+      { label: "README Integrations", value: value(readme[0], "total") },
+    ],
+    sync: [
+      { label: "Daily Sync Jobs", value: value(sync[0], "today") },
+      { label: "Successful Syncs", value: value(sync[0], "success") },
+      { label: "Failed Syncs", value: value(sync[0], "failed") },
+      { label: "Average Sync Time", value: value(sync[0], "average_ms"), suffix: " ms" },
+    ],
+  };
+  const chartData = growth.map((row) => ({ day: row.day, users: row.users, badges: row.badges, updates: row.updates, integrations: row.integrations }));
+  return <main className="admin-shell" id="main-content" tabIndex={-1}>
+    <header className="admin-header">
+      <div><p className="section-kicker">GitPulse control center</p><h1>Admin Dashboard</h1><p>Live product, badge, synchronization, and system analytics.</p></div>
+      <span className="admin-live"><i/> Live database</span>
+    </header>
+    <section className="admin-section" aria-labelledby="user-analytics">
+      <div className="admin-section-heading"><div><p className="section-kicker">Users</p><h2 id="user-analytics">User Analytics</h2></div><span>Accounts and activity</span></div>
+      <div className="admin-grid">{metrics.users.map((metric) => <article className="admin-metric" key={metric.label}><p>{metric.label}</p><strong>{metric.value}</strong><span>GitPulse users</span></article>)}</div>
     </section>
-    <section className="panel"><h2>Growth · 30 days</h2><AdminGrowthChart data={growth.map((row) => ({ day: row.day, users: row.users, badges: row.badges, updates: row.updates, integrations: row.integrations }))}/></section>
-    <section className="panel"><h2>Recent sync errors</h2>{errors.length ? errors.map((row) => <p key={`${row.username}-${row.started_at}`}>{row.username}: {row.error}</p>) : <p>No sync errors.</p>}</section>
-    <section className="panel"><h2>System health</h2><p>Database: connected</p><p>Cron: configured at 01:00 UTC</p><p>GitHub API rate limit: inspect response headers during requests.</p></section>
+    <section className="admin-section" aria-labelledby="badge-analytics">
+      <div className="admin-section-heading"><div><p className="section-kicker">Badges</p><h2 id="badge-analytics">Badge & Integration Analytics</h2></div><span>Usage and README adoption</span></div>
+      <div className="admin-grid">{metrics.badges.map((metric) => <article className={`admin-metric${metric.label === "Most Viewed Badge" ? " admin-metric-wide" : ""}`} key={metric.label}><p>{metric.label}</p><strong>{metric.value}</strong><span>{metric.label === "Most Viewed Badge" ? "Top requested username" : "Current total"}</span></article>)}</div>
+    </section>
+    <section className="admin-section" aria-labelledby="sync-analytics">
+      <div className="admin-section-heading"><div><p className="section-kicker">Synchronization</p><h2 id="sync-analytics">Sync Analytics</h2></div><span>Daily jobs and performance</span></div>
+      <div className="admin-grid admin-grid-sync">{metrics.sync.map((metric) => <article className="admin-metric" key={metric.label}><p>{metric.label}</p><strong>{metric.value}{metric.suffix ?? ""}</strong><span>{metric.label === "Average Sync Time" ? "Across completed jobs" : "Current period"}</span></article>)}</div>
+    </section>
+    <section className="admin-panel" aria-labelledby="growth-heading">
+      <div className="admin-panel-heading"><div><p className="section-kicker">Growth</p><h2 id="growth-heading">30-day activity</h2></div><span>New users, badge usage, streak updates, and README integrations</span></div>
+      <AdminGrowthChart data={chartData}/>
+    </section>
+    <div className="admin-bottom-grid">
+      <section className="admin-panel" aria-labelledby="errors-heading">
+        <div className="admin-panel-heading"><div><p className="section-kicker">Diagnostics</p><h2 id="errors-heading">Recent sync errors</h2></div><span>Latest 10 failed jobs</span></div>
+        {errors.length ? <div className="admin-error-table"><table><thead><tr><th>User</th><th>Time</th><th>Error</th></tr></thead><tbody>{errors.map((row) => <tr key={`${row.username}-${row.started_at}`}><td>@{row.username}</td><td>{new Date(row.started_at).toLocaleString()}</td><td>{row.error}</td></tr>)}</tbody></table></div> : <div className="admin-empty"><i>✓</i><div><strong>No sync errors</strong><p>Failed sync jobs will appear here.</p></div></div>}
+      </section>
+      <section className="admin-panel admin-health" aria-labelledby="health-heading">
+        <div className="admin-panel-heading"><div><p className="section-kicker">Operations</p><h2 id="health-heading">System health</h2></div><span>Configuration status</span></div>
+        <div className="admin-health-grid">
+          <article><i className="healthy"/> <div><p>Database</p><strong>Connected</strong></div></article>
+          <article><i className="healthy"/> <div><p>Cron</p><strong>01:00 UTC</strong></div></article>
+          <article><i/> <div><p>GitHub API</p><strong>Inspect headers</strong></div></article>
+          <article><i/> <div><p>Server health</p><strong>Vercel runtime</strong></div></article>
+        </div>
+      </section>
+    </div>
   </main>;
 }
