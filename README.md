@@ -1,14 +1,14 @@
-# GitPulse
+# GitPluse
 
 Explore public GitHub activity, understand a transparent score, and embed a dynamic SVG badge in your README.
 
 ## Get started
 
-1. Sign in with GitHub to open your GitPulse dashboard.
+1. Sign in with GitHub to open your GitPluse dashboard.
 2. Explore your score, category breakdown, achievements, and repository charts.
 3. Open your public profile from the dashboard to see the badge preview.
 4. Copy the Markdown.
-5. Paste the Markdown into your GitHub profile README and save your changes. The badge links back to your GitPulse report.
+5. Paste the Markdown into your GitHub profile README and save your changes. The badge links back to your GitPluse report.
 
 For example, a badge for `octocat` looks like this after replacing the domain with your deployed GitPulse address.
 
@@ -18,7 +18,7 @@ For example, a badge for `octocat` looks like this after replacing the domain wi
 
 ## How it works
 
-GitPulse uses public GitHub profile and repository data to calculate a score from 0 to 100. Each report explains the points earned across profile, repositories, activity, README, and community categories.
+GitPluse uses public GitHub profile and repository data to calculate a score from 0 to 100. Each report explains the points earned across profile, repositories, activity, README, and community categories.
 
 Each profile has a dynamic SVG badge and a report explaining the score. Reports also show language distribution, repository trends, and recent repository updates.
 
@@ -43,7 +43,7 @@ Open [http://localhost:3000](http://localhost:3000). See `.env.example` for opti
 
 ## Badge design
 
-The badge uses a dark contribution grid, a green pixel mark, and a score display. Deploy GitPulse to a public domain before copying the embed into a GitHub README.
+The badge uses a dark contribution grid, a green pixel mark, and a score display. Deploy GitPluse to a public domain before copying the embed into a GitHub README.
 
 ```markdown
 [![GitPulse](https://your-domain.example/api/badge/username)](https://your-domain.example/u/username)
