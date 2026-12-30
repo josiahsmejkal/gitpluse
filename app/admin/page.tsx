@@ -27,7 +27,7 @@ export default async function AdminPage() {
     <section className="admin-grid">
       {["Total Users","Connected GitHub Accounts","Active Users","Daily Active Users","Monthly Active Users","Total Badge Requests","Daily Badge Requests","Most Viewed Badge","Total Streak Users","README Integrations","Daily Sync Jobs","Successful Syncs","Failed Syncs","Average Sync Time"].map((label,index) => {
         const values = [value(users[0],"total"),value(users[0],"connected"),value(users[0],"active"),value(users[0],"dau"),value(users[0],"mau"),value(badge[0],"total"),value(badge[0],"today"),badge[0]?.most_viewed ?? "None",value(badge[0],"streak_users"),value(readme[0],"total"),value(sync[0],"today"),value(sync[0],"success"),value(sync[0],"failed"),value(sync[0],"average_ms")];
-        return <article className="panel" key={label}><p>{label}</p><strong>{values[index]}{index===9?" ms":""}</strong></article>;
+        return <article className="panel" key={label}><p>{label}</p><strong>{values[index]}{index===13?" ms":""}</strong></article>;
       })}
     </section>
     <section className="panel"><h2>Growth · 30 days</h2><AdminGrowthChart data={growth.map((row) => ({ day: row.day, users: row.users, badges: row.badges, updates: row.updates, integrations: row.integrations }))}/></section>
