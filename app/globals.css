@@ -45,6 +45,8 @@
   .landing-note{font-size:15px}
   .landing-footer{margin:0 24px}
 }
+.admin-shell{max-width:1120px;margin:50px auto;padding:0 24px}.admin-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:24px 0}.admin-grid .panel{padding:18px}.admin-grid p{margin:0;color:#aab7c4;font-size:12px}.admin-grid strong{font-size:25px;color:#7ee787}
+@media(max-width:900px){.admin-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* Shared atmosphere and motion */
 :root{--bg:#10161c;--panel:#172027;--muted:#aab7c4;--mint:#39d353;--line:#34414a}

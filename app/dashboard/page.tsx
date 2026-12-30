@@ -21,6 +21,8 @@ import { LanguageList } from "@/components/repositories/language-list";
 import { RepositoryTable } from "@/components/repositories/repository-table";
 import { RepositoryInsights } from "@/components/repositories/repository-insights";
 import { ActivityPanel } from "@/components/repositories/activity-panel";
+import { StreakCard } from "@/components/dashboard/streak-card";
+import { getDb } from "@/lib/db";
 
 export default async function DashboardPage() {
   const session = await auth();
@@ -33,7 +35,17 @@ export default async function DashboardPage() {
 
   try {
     const data = await getProfileAnalysis(username, session.user.accessToken);
-    return renderDashboard(data, username);
+    let streak = null;
+    try {
+      const sql = getDb();
+      const rows = await sql<{ current_streak: number; longest_streak: number; last_sync_at: string | null }[]>`
+        select current_streak,longest_streak,last_sync_at from gitpulse_streaks where username=${username}`;
+      const users = await sql<{ auto_sync: boolean }[]>`select auto_sync from gitpulse_users where username=${username}`;
+      streak = rows[0] ? { ...rows[0], autoSync: users[0]?.auto_sync ?? false } : null;
+    } catch (error) {
+      console.warn("GitPulse streak data unavailable.", error);
+    }
+    return renderDashboard(data, username, streak);
   } catch (error) {
     const message =
       error instanceof GitHubApiError
@@ -55,7 +67,7 @@ export default async function DashboardPage() {
   }
 }
 
-function renderDashboard(data: Awaited<ReturnType<typeof getProfileAnalysis>>, username: string) {
+function renderDashboard(data: Awaited<ReturnType<typeof getProfileAnalysis>>, username: string, streak: { current_streak: number; longest_streak: number; last_sync_at: string | null; autoSync: boolean } | null) {
   const { profile, repositories, analysis } = data;
 
   return (
@@ -65,6 +77,7 @@ function renderDashboard(data: Awaited<ReturnType<typeof getProfileAnalysis>>, u
         <DashboardHeader username={username} />
         <ProfileCard profile={profile} />
         <PulseScoreCard result={calculatePulseScore(profile, repositories)} />
+        <StreakCard username={username} current={streak?.current_streak ?? 0} longest={streak?.longest_streak ?? 0} lastSync={streak?.last_sync_at ?? null} autoSync={streak?.autoSync ?? false}/>
         <Achievements items={getAchievements(profile, repositories)} />
 
         <section className="stats-grid" aria-label="Repository statistics">

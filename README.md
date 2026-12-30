@@ -41,6 +41,27 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000). See `.env.example` for optional project configuration. GitHub's public API rate limits can affect searches and reports.
 
+## PostgreSQL database
+
+GitPulse can use Vercel Postgres/Neon or Supabase PostgreSQL. Configure one of:
+
+- `POSTGRES_URL`
+- `POSTGRES_PRISMA_URL`
+- `DATABASE_URL`
+- `SUPABASE_DATABASE_URL`
+
+Run `supabase/migrations/001_gitpulse_streak.sql` in the selected database's SQL editor. The migration uses standard PostgreSQL.
+
+## Local GitHub OAuth
+
+For separate local and production GitHub OAuth apps, configure:
+
+- `AUTH_GITHUB_ID_LOCAL`
+- `AUTH_GITHUB_SECRET_LOCAL`
+
+The local OAuth app callback URL must be `http://localhost:3000/api/auth/callback/github`.
+Production uses `AUTH_GITHUB_ID` and `AUTH_GITHUB_SECRET` with the production callback URL.
+
 ## Badge design
 
 The badge uses a dark contribution grid, a green pixel mark, and a score display. Deploy GitPluse to a public domain before copying the embed into a GitHub README.

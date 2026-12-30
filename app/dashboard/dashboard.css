@@ -198,5 +198,9 @@
 .achievement-card h3 { font-size: 14px; font-weight: 700; margin: 0; }
 .achievement-card p { font-size: 12px; line-height: 1.5; color: #aab7c4; margin: 4px 0; }
 .achievement-status { color: #8bd99c; font-size: 11px; font-weight: 700; }
+.streak-card h2 { font-size: 42px; margin: 8px 0; color: #7ee787; }
+.streak-metrics { display:flex; gap:18px; flex-wrap:wrap; color:#aab7c4; }
+.streak-metrics strong { color:#e6edf3; margin-left:4px; }
+.streak-preview { width:min(100%,480px); display:block; margin:18px 0; border-radius:16px; }
 @media (max-width: 900px) { .achievement-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 550px) { .achievement-grid { grid-template-columns: 1fr; } }
