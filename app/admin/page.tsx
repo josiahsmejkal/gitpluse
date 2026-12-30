@@ -15,7 +15,7 @@ export default async function AdminPage() {
     sql<{ total: number }[]>`select count(*)::int total from gitpulse_readme_integrations where enabled=true`,
     sql<{ username: string; error: string; started_at: string }[]>`select username,error,started_at::text from gitpulse_sync_jobs where status='failed' order by started_at desc limit 10`,
     sql<{ day: string; users: number; badges: number; updates: number; integrations: number }[]>`
-      select d::date::text day,
+      select d::date::text as "day",
         (select count(*)::int from gitpulse_users where created_at::date=d)::int users,
         (select count(*)::int from gitpulse_badge_requests where requested_at::date=d)::int badges,
         (select count(*)::int from gitpulse_streaks where updated_at::date=d)::int updates,
