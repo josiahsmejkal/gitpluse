@@ -5,6 +5,7 @@ import "./themes.css";
 import { SiteFooter } from "@/components/ui/site-footer";
 import { ScrollMotion } from "@/components/effects/scroll-motion";
 import { PulseGrid } from "@/components/effects/pulse-grid";
+import { ScrollEdges } from "@/components/effects/scroll-edges";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://gitpluse.vercel.app";
@@ -87,6 +88,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           {children}
           <SiteFooter />
         </div>
+        <ScrollEdges />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}

@@ -9,12 +9,12 @@ export default function Home() {
       <header className="landing-nav"><Brand/><a href="#how-it-works">How it works</a></header>
       <main className="landing-hero" id="main-content" tabIndex={-1}>
         <PixelWordmark/>
-        <h1>See your GitHub activity<br className="desktop-break"/> at a glance.</h1>
+        <h1><span data-scroll-line>See your GitHub activity</span><br className="desktop-break"/> <span data-scroll-line>at a glance.</span></h1>
         <p className="landing-lead">Turn your public GitHub profile into a dynamic badge for your README, with a transparent score you can explore.</p>
         <div className="landing-auth"><LoginButton/></div>
         <p className="landing-note">Takes a moment. Uses public GitHub data only.</p>
         <a className="hero-link" href="#score">▸ What does the score mean?</a>
-        <div className="hero-dock"><Dock/><p>Made by josiahsmejkal</p></div>
+        <div className="hero-dock"><Dock/><p>Made by <strong>josiahsmejkal</strong></p></div>
       </main>
     </div>
     <section className="landing-info" id="how-it-works">

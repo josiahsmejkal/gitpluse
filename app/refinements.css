@@ -249,3 +249,48 @@ body:has(.pulse-grid)::before { display: none; }
   .nav .global-search.compact input { font-size: 12px; }
   .nav .global-search.compact .primary { padding: 7px; }
 }
+/* Fade and blur content as it passes the viewport edges. */
+.is-scroll-blurred { filter: blur(var(--scroll-blur, 0px)); }
+[data-scroll-line] { display: inline-block; }
+@media (prefers-reduced-motion: reduce) {
+  .is-scroll-blurred { filter: none; }
+}
+.scroll-edges { pointer-events: none; }
+.scroll-edge-bands {
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: 76px;
+  z-index: 20;
+  pointer-events: none;
+}
+.scroll-edge-top { top: 0; }
+.scroll-edge-bottom { bottom: 0; }
+.scroll-blur-band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: block;
+  pointer-events: none;
+}
+.band-strong {
+  height: 30px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+.band-medium {
+  height: 24px;
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+}
+.band-soft {
+  height: 22px;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+.scroll-edge-top .band-strong, .scroll-edge-bottom .band-soft { top: 0; }
+.scroll-edge-top .band-medium, .scroll-edge-bottom .band-medium { top: 30px; }
+.scroll-edge-top .band-soft, .scroll-edge-bottom .band-strong { bottom: 0; }
+.scroll-edge-bottom .band-strong { top: auto; }
+.scroll-edge-bottom .band-medium { top: auto; bottom: 30px; }
+.scroll-edge-bottom .band-soft { top: auto; bottom: 54px; }
