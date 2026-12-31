@@ -19,6 +19,15 @@ export function PulseGrid() {
     let width = 0, height = 0, tile = 0, frame = 0, lastPaint = 0;
     let pattern: CanvasPattern | null = null;
     const start = performance.now();
+    document.documentElement.classList.remove("grid-ready");
+    document.documentElement.classList.remove("content-ready");
+    const isLanding = Boolean(document.querySelector(".landing-hero"));
+    const gridTimer = window.setTimeout(() => {
+      document.documentElement.classList.add("grid-ready");
+    }, reduced.matches || !isLanding ? 0 : 2700);
+    const contentTimer = window.setTimeout(() => {
+      document.documentElement.classList.add("content-ready");
+    }, reduced.matches || !isLanding ? 0 : 3500);
 
     function resize() {
       // Match the displayed canvas size, excluding any scrollbar.
@@ -63,15 +72,25 @@ export function PulseGrid() {
       }
       const columns = Math.ceil(width / tile);
       const rows = Math.ceil((height + offset) / tile);
+      const centerX = (columns - 1) / 2;
+      const centerY = firstRow + (rows - 1) / 2;
       const { inset, size, radius } = contributionCell(tile);
       for (let row = 0; row < rows; row++) {
         const worldRow = firstRow + row;
         for (let col = 0; col < columns; col++) {
           const seed = noise(col, worldRow);
           const edge = Math.max(0, 1 - Math.min(col, columns - 1 - col) / Math.max(3, columns * .12));
+          const distance = Math.hypot(col - centerX, worldRow - centerY);
+          // Each cell gets its own jittered arrival time, with the center favored.
+          const arrival = distance * .028 + seed * .72;
+          const sinceArrival = elapsed - arrival;
+          const waveGlow = motion && sinceArrival >= 0 && sinceArrival < .48
+            ? 1 - sinceArrival * 1.45 : 0;
+          const waveTrail = motion && sinceArrival >= .48 && sinceArrival < 1.05
+            ? .16 * (1 - (sinceArrival - .48) / .57) : 0;
           const phase = seed * Math.PI * 2;
           const pulse = motion ? Math.pow((1 + Math.sin(elapsed * (0.65 + seed * 1.2) + phase)) / 2, 4) : seed;
-          const intensity = Math.min(1, pulse * (.10 + .58 * edge) + edge * .07);
+          const intensity = Math.min(1, pulse * (.10 + .58 * edge) + edge * .07 + waveTrail + waveGlow * .9);
           if (intensity < .035) continue;
           c.fillStyle = `rgba(${light ? "35, 134, 54" : "57, 211, 83"}, ${intensity.toFixed(3)})`;
           if (intensity > .62) {
@@ -105,6 +124,9 @@ export function PulseGrid() {
     }
     function motionChanged() {
       cancelAnimationFrame(frame);
+      if (reduced.matches) {
+        document.documentElement.classList.add("grid-ready", "content-ready");
+      }
       paint(performance.now());
       if (!reduced.matches) frame = requestAnimationFrame(tick);
     }
@@ -124,6 +146,8 @@ export function PulseGrid() {
       window.removeEventListener("gitpulse-wordmark-layout", wordmarkChanged);
       reduced.removeEventListener("change", motionChanged);
       themeObserver.disconnect();
+      document.documentElement.classList.add("grid-ready");
+      document.documentElement.classList.add("content-ready");
     };
   }, []);
   return <canvas ref={ref} className="pulse-grid" aria-hidden="true"/>;
