@@ -23,19 +23,30 @@ export function renderStreakBadge(current: number, longest: number, lastSync?: s
   const number = String(days).padStart(2, "0");
   const digitWidth = 6;
   const numberStart = 432 - number.length * digitWidth * 8;
-  const cell = (x: number, y: number, fill = "#39d353", opacity = "1", delay?: number) => {
+  const cell = (x: number, y: number, fill = "#39d353", opacity = "1", delay?: number, flicker = false) => {
     const reveal = delay === undefined ? "" : `<set attributeName="opacity" to="0" begin="0s" fill="freeze"/><animate attributeName="opacity" values="0;0.55;${opacity}" keyTimes="0;.58;1" calcMode="spline" keySplines=".2 .7 .3 1;.2 .7 .3 1" dur=".42s" begin="${delay.toFixed(2)}s" fill="freeze"/>`;
-    return `<rect x="${x * 8 + 1}" y="${y * 8 + 1}" width="6" height="6" rx="1.4" fill="${fill}" opacity="${opacity}">${reveal}</rect>`;
+    const glow = flicker && delay !== undefined
+      ? `<animate attributeName="opacity" values=".76;1;.84;1" keyTimes="0;.32;.68;1" calcMode="spline" keySplines=".35 0 .65 1;.35 0 .65 1;.35 0 .65 1" dur="1.9s" begin="${(delay + 0.44).toFixed(2)}s" repeatCount="indefinite"/>`
+      : "";
+    return `<rect x="${x * 8 + 1}" y="${y * 8 + 1}" width="6" height="6" rx="1.4" fill="${fill}" opacity="${opacity}">${reveal}${glow}</rect>`;
   };
   const mark = pulseMarkPixels.map(([x, y], index) => cell(2 + x, 2 + y, "#39d353", "1", 0.08 + index * 0.035)).join("");
   const score = [...number].map((digit, digitIndex) => digits[digit]
     .flatMap((row, y) => [...row].map((bit, x) => bit === "1"
-      ? cell(numberStart / 8 + digitIndex * digitWidth + x, 2 + y, "#39d353", "1", 0.78 + digitIndex * 0.14 + (y * 5 + x) * 0.012)
+      ? cell(numberStart / 8 + digitIndex * digitWidth + x, 3 + y, "#39d353", "1", 0.78 + digitIndex * 0.14 + (y * 5 + x) * 0.012)
       : "")).join("")).join("");
   const bar = Array.from({ length: 20 }, (_, index) => {
     const active = index < Math.round(progress / 5);
     return cell(13 + index, 7, "#39d353", active ? "1" : ".2", active ? 0.32 + index * 0.026 : undefined);
   }).join("");
+  const flameOuter = ["00100", "01110", "01110", "11111", "11011", "01110", "00100"];
+  const flameInner = ["00000", "00000", "00100", "00100", "01110", "00100", "00000"];
+  const fire = days > 0 ? flameOuter.flatMap((row, y) => [...row].map((bit, x) => {
+    if (bit !== "1") return "";
+    const isCore = flameInner[y][x] === "1";
+    const delay = 1.18 + (x + y * 5) * 0.018;
+    return cell(54 + x, 2 + y, isCore ? "#ffd166" : "#ff8a3d", "1", delay, true);
+  })).join("") : "";
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="116" viewBox="0 0 480 116" role="img" aria-label="GitPulse ${days} day commit streak">
 <defs>
@@ -45,7 +56,7 @@ export function renderStreakBadge(current: number, longest: number, lastSync?: s
 <title>GitPulse ${days} day streak, last synced ${updated}</title>
 <g clip-path="url(#frame)"><rect width="480" height="116" fill="#10161c"/><rect width="480" height="116" fill="url(#grid)"/></g>
 <rect x="1" y="1" width="478" height="114" rx="15" fill="none" stroke="#34414a"/>
-${mark}${bar}
+${mark}${bar}${fire}
 <g font-family="Arial,Helvetica,sans-serif"><text x="105" y="42" fill="#e6edf3" font-size="18" font-weight="700">GitPulse</text>
 <text x="105" y="82" fill="#aab7c4" font-size="13">Commit streak · record ${record} ${record === 1 ? "day" : "days"}</text>
 <text x="435" y="84" fill="#aab7c4" font-size="13">days</text></g>
