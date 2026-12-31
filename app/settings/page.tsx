@@ -7,7 +7,7 @@ export default function SettingsPage() {
     <main className="document-page" id="main-content" tabIndex={-1}>
       <Link className="back-link" href="/dashboard">← Dashboard</Link>
       <h1>Settings</h1>
-      <p className="document-lead">Choose how GitPulse looks on this device.</p>
+      <p className="document-lead">Choose how GitPluse looks on this device.</p>
       <section className="panel settings-panel"><ThemeSelector/></section>
     </main>
   </div>;

@@ -14,12 +14,12 @@ const googleSiteVerification = process.env.GOOGLE_SITE_VERIFICATION;
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "GitPulse — GitHub Profile Analysis",
-    template: "%s | GitPulse",
+    default: "GitPluse — GitHub Profile Analysis",
+    template: "%s | GitPluse",
   },
   description:
-    "Analyze public GitHub profiles, repositories, languages, activity, and profile health with GitPulse.",
-  applicationName: "GitPulse",
+    "Analyze public GitHub profiles, repositories, languages, activity, and profile health with GitPluse.",
+  applicationName: "GitPluse",
   keywords: [
     "GitHub profile analysis",
     "GitHub repository insights",
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Josiah Smejkal" }],
   creator: "Josiah Smejkal",
-  publisher: "GitPulse",
+  publisher: "GitPluse",
   category: "Developer Tools",
   alternates: {
     canonical: "/",
@@ -38,14 +38,14 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: siteUrl,
-    siteName: "GitPulse",
-    title: "GitPulse — GitHub Profile Analysis",
+    siteName: "GitPluse",
+    title: "GitPluse — GitHub Profile Analysis",
     description:
       "Explore GitHub profiles, repositories, languages, activity, and profile health.",
   },
   twitter: {
     card: "summary",
-    title: "GitPulse — GitHub Profile Analysis",
+    title: "GitPluse — GitHub Profile Analysis",
     description:
       "Explore GitHub profiles, repositories, languages, activity, and profile health.",
   },
@@ -69,7 +69,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    name: "GitPulse",
+    name: "GitPluse",
     description:
       "Analyze public GitHub profiles, repositories, languages, activity, and profile health.",
     applicationCategory: "DeveloperApplication",

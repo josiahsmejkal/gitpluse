@@ -19,7 +19,7 @@ type Props = { params: Promise<{ username: string }> };
 export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { username } = await params;
-  const title = `${username} | GitPulse profile`;
+  const title = `${username} | GitPluse profile`;
   const description = `Explore ${username}'s public GitHub activity, score, repositories and achievements.`;
   return { title, description, openGraph: { title, description, type: "profile" } };
 }

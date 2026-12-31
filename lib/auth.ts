@@ -64,7 +64,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
                 access_token_encrypted = excluded.access_token_encrypted,
                 updated_at = now()`;
           } catch (error) {
-            console.error("GitPulse OAuth account could not be stored.", error);
+            console.error("GitPluse OAuth account could not be stored.", error);
           }
         }
       }

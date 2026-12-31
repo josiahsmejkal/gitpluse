@@ -3,12 +3,13 @@
 import { useSyncExternalStore } from "react";
 
 export type Theme = "dark" | "light" | "system";
-const key = "gitpulse-theme";
-const event = "gitpulse-theme-change";
+const key = "gitpluse-theme";
+const legacyKey = "gitpulse-theme";
+const event = "gitpluse-theme-change";
 
 function readTheme(): Theme {
   try {
-    const value = localStorage.getItem(key);
+    const value = localStorage.getItem(key) ?? localStorage.getItem(legacyKey);
     return value === "light" || value === "system" ? value : "dark";
   } catch { return "dark"; }
 }

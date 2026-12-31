@@ -36,7 +36,7 @@ export function StreakCard({ username, current, longest, lastSync, autoSync }: P
     <div className="health-bar" aria-label={`${progress}% progress`}><span style={{ width: `${progress}%` }}/></div>
     <p>{current} / {next?.days ?? current} Days · {progress}%</p>
     {/* eslint-disable-next-line @next/next/no-img-element */}
-    <img className="streak-preview" src={`/api/streak-badge/${username}`} alt={`GitPulse ${current} day streak badge`} />
+    <img className="streak-preview" src={`/api/streak-badge/${username}`} alt={`GitPluse ${current} day streak badge`} />
     <p className="muted">Last sync: {lastSync ? new Date(lastSync).toLocaleString() : "Never"}</p>
     <button className="secondary" disabled={saving} onClick={toggle}>{saving ? "Saving…" : enabled ? "Disable Auto Sync" : "Enable Auto Sync"}</button>
   </section>;

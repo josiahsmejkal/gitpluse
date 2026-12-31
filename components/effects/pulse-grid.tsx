@@ -143,7 +143,7 @@ export function PulseGrid() {
     window.addEventListener("resize", resize);
     window.addEventListener("scroll", refresh, { passive: true });
     const wordmarkChanged = () => paint(performance.now());
-    window.addEventListener("gitpulse-wordmark-layout", wordmarkChanged);
+    window.addEventListener("gitpluse-wordmark-layout", wordmarkChanged);
     reduced.addEventListener("change", motionChanged);
     const themeObserver = new MutationObserver(resize);
     themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
@@ -151,7 +151,7 @@ export function PulseGrid() {
       cancelAnimationFrame(frame);
       window.removeEventListener("resize", resize);
       window.removeEventListener("scroll", refresh);
-      window.removeEventListener("gitpulse-wordmark-layout", wordmarkChanged);
+      window.removeEventListener("gitpluse-wordmark-layout", wordmarkChanged);
       reduced.removeEventListener("change", motionChanged);
       themeObserver.disconnect();
       html.classList.add("grid-ready", "content-ready");

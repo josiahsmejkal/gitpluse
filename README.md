@@ -10,10 +10,10 @@ Explore public GitHub activity, understand a transparent score, and embed a dyna
 4. Copy the Markdown.
 5. Paste the Markdown into your GitHub profile README and save your changes. The badge links back to your GitPluse report.
 
-For example, a badge for `octocat` looks like this after replacing the domain with your deployed GitPulse address.
+For example, a badge for `octocat` looks like this after replacing the domain with your deployed GitPluse address.
 
 ```markdown
-[![GitPulse](https://your-domain.example/api/badge/octocat)](https://your-domain.example/u/octocat)
+[![GitPluse](https://your-domain.example/api/badge/octocat)](https://your-domain.example/u/octocat)
 ```
 
 ## How it works
@@ -43,7 +43,7 @@ Open [http://localhost:3000](http://localhost:3000). See `.env.example` for opti
 
 ## PostgreSQL database
 
-GitPulse can use Vercel Postgres/Neon or Supabase PostgreSQL. Configure one of:
+GitPluse can use Vercel Postgres/Neon or Supabase PostgreSQL. Configure one of:
 
 - `POSTGRES_URL`
 - `POSTGRES_PRISMA_URL`
@@ -67,7 +67,7 @@ Production uses `AUTH_GITHUB_ID` and `AUTH_GITHUB_SECRET` with the production ca
 The badge uses a dark contribution grid, a green pixel mark, and a score display. Deploy GitPluse to a public domain before copying the embed into a GitHub README.
 
 ```markdown
-[![GitPulse](https://your-domain.example/api/badge/username)](https://your-domain.example/u/username)
+[![GitPluse](https://your-domain.example/api/badge/username)](https://your-domain.example/u/username)
 ```
 
 ## Routes

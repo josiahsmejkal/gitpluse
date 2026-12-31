@@ -6,8 +6,8 @@ export function PulseMark() {
   </svg>;
 }
 export function Brand() {
-  return <Link className="brand" href="/"><span className="mark"><PulseMark/></span><span>GitPulse</span></Link>;
+  return <Link className="brand" href="/"><span className="mark"><PulseMark/></span><span>GitPluse</span></Link>;
 }
 export function Nav() {
-  return <header className="nav"><Brand/><span className="navlink">GitPulse · v1.0</span></header>;
+  return <header className="nav"><Brand/><span className="navlink">GitPluse · v1.0</span></header>;
 }

@@ -10,10 +10,10 @@ export async function GET(_request: Request, { params }: { params: Promise<{ use
     if (!rows[0]) return new Response("Streak unavailable", { status: 404 });
     await sql`insert into gitpulse_badge_requests (username) values (${username})`;
     return new Response(renderStreakBadge(rows[0].current_streak, rows[0].longest_streak, rows[0].last_sync_at), {
-      headers: { "Content-Type": "image/svg+xml; charset=utf-8", "Cache-Control": "public, max-age=300, s-maxage=900", "X-GitPulse-Streak": String(rows[0].current_streak) },
+      headers: { "Content-Type": "image/svg+xml; charset=utf-8", "Cache-Control": "public, max-age=300, s-maxage=900", "X-GitPluse-Streak": String(rows[0].current_streak) },
     });
   } catch (error) {
-    console.error("GitPulse streak badge failed.", error);
+    console.error("GitPluse streak badge failed.", error);
     return new Response("Streak unavailable", { status: 503 });
   }
 }

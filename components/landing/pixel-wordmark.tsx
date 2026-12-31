@@ -16,7 +16,7 @@ export function PixelWordmark() {
       const tile = contributionTile(document.documentElement.clientWidth);
       const { rows } = wordmarkLayout(element.getBoundingClientRect().width, tile);
       setHeight((rows + 1) * tile);
-      window.dispatchEvent(new Event("gitpulse-wordmark-layout"));
+      window.dispatchEvent(new Event("gitpluse-wordmark-layout"));
     }
     measure();
     const observer = new ResizeObserver(measure);

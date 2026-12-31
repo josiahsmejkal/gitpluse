@@ -43,7 +43,7 @@ export default async function DashboardPage() {
       const users = await sql<{ auto_sync: boolean }[]>`select auto_sync from gitpulse_users where username=${username}`;
       streak = rows[0] ? { ...rows[0], autoSync: users[0]?.auto_sync ?? false } : null;
     } catch (error) {
-      console.warn("GitPulse streak data unavailable.", error);
+      console.warn("GitPluse streak data unavailable.", error);
     }
     return renderDashboard(data, username, streak);
   } catch (error) {

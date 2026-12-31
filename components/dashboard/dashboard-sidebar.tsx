@@ -14,7 +14,7 @@ export function DashboardSidebar({ username }: { username?: string }) {
     <aside className="dashboard-sidebar" aria-label="Dashboard navigation">
       <Link className="dashboard-brand" href="/">
         <span className="dashboard-brand-mark"><PulseMark /></span>
-        <span>GitPulse</span>
+        <span>GitPluse</span>
       </Link>
       <nav className="dashboard-nav">
         {navigation.map(({ label, href, icon }, index) =>

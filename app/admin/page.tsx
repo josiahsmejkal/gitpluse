@@ -48,12 +48,12 @@ export default async function AdminPage() {
   const chartData = growth.map((row) => ({ day: row.day, users: row.users, badges: row.badges, updates: row.updates, integrations: row.integrations }));
   return <main className="admin-shell" id="main-content" tabIndex={-1}>
     <header className="admin-header">
-      <div><p className="section-kicker">GitPulse control center</p><h1>Admin Dashboard</h1><p>Live product, badge, synchronization, and system analytics.</p></div>
+      <div><p className="section-kicker">GitPluse control center</p><h1>Admin Dashboard</h1><p>Live product, badge, synchronization, and system analytics.</p></div>
       <span className="admin-live"><i/> Live database</span>
     </header>
     <section className="admin-section" aria-labelledby="user-analytics">
       <div className="admin-section-heading"><div><p className="section-kicker">Users</p><h2 id="user-analytics">User Analytics</h2></div><span>Accounts and activity</span></div>
-      <div className="admin-grid">{metrics.users.map((metric) => <article className="admin-metric" key={metric.label}><p>{metric.label}</p><strong>{metric.value}</strong><span>GitPulse users</span></article>)}</div>
+      <div className="admin-grid">{metrics.users.map((metric) => <article className="admin-metric" key={metric.label}><p>{metric.label}</p><strong>{metric.value}</strong><span>GitPluse users</span></article>)}</div>
     </section>
     <section className="admin-section" aria-labelledby="badge-analytics">
       <div className="admin-section-heading"><div><p className="section-kicker">Badges</p><h2 id="badge-analytics">Badge & Integration Analytics</h2></div><span>Usage and README adoption</span></div>

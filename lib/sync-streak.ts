@@ -41,11 +41,16 @@ export async function syncUserStreak(username: string, accessToken?: string) {
     if (!response.ok) throw new Error(`README request failed (${response.status}).`);
     const readme = await response.json() as { sha: string; content: string; encoding: string };
     if (readme.encoding !== "base64") throw new Error("README encoding was unsupported.");
-    const content = Buffer.from(readme.content.replace(/\n/g, ""), "base64").toString("utf8");
+    let content = Buffer.from(readme.content.replace(/\n/g, ""), "base64").toString("utf8");
     const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://gitpluse.vercel.app").replace(/\/$/, "");
-    const badge = `[![GitPulse Streak](${siteUrl}/api/streak-badge/${username})](${siteUrl}/u/${username})`;
-    const start = "<!-- GITPULSE:START -->";
-    const end = "<!-- GITPULSE:END -->";
+    const badge = `[![GitPluse Streak](${siteUrl}/api/streak-badge/${username})](${siteUrl}/u/${username})`;
+    const start = "<!-- GITPLUSE:START -->";
+    const end = "<!-- GITPLUSE:END -->";
+    const oldStart = "<!-- GITPULSE:START -->";
+    const oldEnd = "<!-- GITPULSE:END -->";
+    if (content.includes(oldStart) && content.includes(oldEnd)) {
+      content = content.replace(oldStart, start).replace(oldEnd, end);
+    }
     let next: string;
     if (content.includes(start) && content.includes(end)) {
       const pattern = new RegExp(`${start}[\\s\\S]*?${end}`);
@@ -55,7 +60,7 @@ export async function syncUserStreak(username: string, accessToken?: string) {
     }
     const update = await fetch(base, {
       method: "PUT", headers,
-      body: JSON.stringify({ message: "Update GitPulse streak badge", content: Buffer.from(next).toString("base64"), sha: readme.sha }),
+      body: JSON.stringify({ message: "Update GitPluse streak badge", content: Buffer.from(next).toString("base64"), sha: readme.sha }),
     });
     if (!update.ok) throw new Error(`README update failed (${update.status}).`);
   }

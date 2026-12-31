@@ -21,15 +21,15 @@ export default function Home() {
       <div className="info-copy">
         <h2>Get started</h2>
         <ol>
-          <li>Sign in with GitHub to open your GitPulse dashboard.</li>
+          <li>Sign in with GitHub to open your GitPluse dashboard.</li>
           <li>Explore your score breakdown, achievements, and repository charts.</li>
           <li>Open your public profile from the dashboard to see your badge preview.</li>
           <li>Copy the Markdown and paste it into your GitHub profile README. Save the README to display the badge.</li>
         </ol>
       </div>
-      <div className="info-copy"><h2>How it works</h2><p>GitPulse uses public profile and repository data to calculate a score from 0 to 100. The report breaks down points across profile, repositories, activity, README, and community.</p><p>Each profile has a dynamic SVG badge, achievements, and charts to explore.</p></div>
+      <div className="info-copy"><h2>How it works</h2><p>GitPluse uses public profile and repository data to calculate a score from 0 to 100. The report breaks down points across profile, repositories, activity, README, and community.</p><p>Each profile has a dynamic SVG badge, achievements, and charts to explore.</p></div>
       <div className="info-copy" id="score"><h2>What the score means</h2><p>The score summarizes sampled public metadata. It is a useful signal of repository activity and profile completeness. It does not establish identity or developer skill.</p></div>
-      <div className="info-copy"><h2>Who can see your report</h2><p>Profiles and scores are public. Anyone with a GitHub username can open its GitPulse report or badge URL.</p></div>
+      <div className="info-copy"><h2>Who can see your report</h2><p>Profiles and scores are public. Anyone with a GitHub username can open its GitPluse report or badge URL.</p></div>
     </section>
   </div>;
 }
