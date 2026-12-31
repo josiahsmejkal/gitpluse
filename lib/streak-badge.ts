@@ -23,14 +23,19 @@ export function renderStreakBadge(current: number, longest: number, lastSync?: s
   const number = String(days).padStart(2, "0");
   const digitWidth = 6;
   const numberStart = 432 - number.length * digitWidth * 8;
-  const cell = (x: number, y: number, fill = "#39d353", opacity = "1") =>
-    `<rect x="${x * 8 + 1}" y="${y * 8 + 1}" width="6" height="6" rx="1.4" fill="${fill}" opacity="${opacity}"/>`;
-  const mark = pulseMarkPixels.map(([x, y]) => cell(2 + x, 2 + y)).join("");
+  const cell = (x: number, y: number, fill = "#39d353", opacity = "1", delay?: number) => {
+    const reveal = delay === undefined ? "" : `<set attributeName="opacity" to="0" begin="0s" fill="freeze"/><animate attributeName="opacity" values="0;0.55;${opacity}" keyTimes="0;.58;1" calcMode="spline" keySplines=".2 .7 .3 1;.2 .7 .3 1" dur=".42s" begin="${delay.toFixed(2)}s" fill="freeze"/>`;
+    return `<rect x="${x * 8 + 1}" y="${y * 8 + 1}" width="6" height="6" rx="1.4" fill="${fill}" opacity="${opacity}">${reveal}</rect>`;
+  };
+  const mark = pulseMarkPixels.map(([x, y], index) => cell(2 + x, 2 + y, "#39d353", "1", 0.08 + index * 0.035)).join("");
   const score = [...number].map((digit, digitIndex) => digits[digit]
     .flatMap((row, y) => [...row].map((bit, x) => bit === "1"
-      ? cell(numberStart / 8 + digitIndex * digitWidth + x, 2 + y)
+      ? cell(numberStart / 8 + digitIndex * digitWidth + x, 2 + y, "#39d353", "1", 0.78 + digitIndex * 0.14 + (y * 5 + x) * 0.012)
       : "")).join("")).join("");
-  const bar = Array.from({ length: 20 }, (_, index) => cell(13 + index, 7, "#39d353", index < Math.round(progress / 5) ? "1" : ".2")).join("");
+  const bar = Array.from({ length: 20 }, (_, index) => {
+    const active = index < Math.round(progress / 5);
+    return cell(13 + index, 7, "#39d353", active ? "1" : ".2", active ? 0.32 + index * 0.026 : undefined);
+  }).join("");
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="116" viewBox="0 0 480 116" role="img" aria-label="GitPulse ${days} day commit streak">
 <defs>

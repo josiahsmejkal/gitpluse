@@ -19,15 +19,22 @@ export function PulseGrid() {
     let width = 0, height = 0, tile = 0, frame = 0, lastPaint = 0;
     let pattern: CanvasPattern | null = null;
     const start = performance.now();
-    document.documentElement.classList.remove("grid-ready");
-    document.documentElement.classList.remove("content-ready");
+    const html = document.documentElement;
+    html.classList.remove("entrance-running", "grid-ready", "content-ready");
     const isLanding = Boolean(document.querySelector(".landing-hero"));
+    const shouldAnimateEntrance = isLanding && !reduced.matches;
+    if (shouldAnimateEntrance) {
+      html.classList.add("entrance-running");
+    } else {
+      html.classList.add("grid-ready", "content-ready");
+    }
     const gridTimer = window.setTimeout(() => {
-      document.documentElement.classList.add("grid-ready");
-    }, reduced.matches || !isLanding ? 0 : 2700);
+      html.classList.add("grid-ready");
+    }, shouldAnimateEntrance ? 2700 : 0);
     const contentTimer = window.setTimeout(() => {
-      document.documentElement.classList.add("content-ready");
-    }, reduced.matches || !isLanding ? 0 : 3500);
+      html.classList.add("content-ready");
+      html.classList.remove("entrance-running");
+    }, shouldAnimateEntrance ? 3500 : 0);
 
     function resize() {
       // Match the displayed canvas size, excluding any scrollbar.
@@ -125,7 +132,8 @@ export function PulseGrid() {
     function motionChanged() {
       cancelAnimationFrame(frame);
       if (reduced.matches) {
-        document.documentElement.classList.add("grid-ready", "content-ready");
+        html.classList.add("grid-ready", "content-ready");
+        html.classList.remove("entrance-running");
       }
       paint(performance.now());
       if (!reduced.matches) frame = requestAnimationFrame(tick);
@@ -146,8 +154,8 @@ export function PulseGrid() {
       window.removeEventListener("gitpulse-wordmark-layout", wordmarkChanged);
       reduced.removeEventListener("change", motionChanged);
       themeObserver.disconnect();
-      document.documentElement.classList.add("grid-ready");
-      document.documentElement.classList.add("content-ready");
+      html.classList.add("grid-ready", "content-ready");
+      html.classList.remove("entrance-running");
     };
   }, []);
   return <canvas ref={ref} className="pulse-grid" aria-hidden="true"/>;

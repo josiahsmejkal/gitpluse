@@ -90,9 +90,13 @@ body:has(.pulse-grid)::before { display: none; }
 }
 /* Let the center-out contribution fill finish before the page content enters. */
 .site-content {
+  opacity: 1;
+  transform: none;
+  transition: opacity .65s ease, transform .65s ease;
+}
+html.entrance-running:not(.grid-ready) .site-content {
   opacity: 0;
   transform: translateY(12px);
-  transition: opacity .65s ease, transform .65s ease;
 }
 html.grid-ready .site-content {
   opacity: 1;
@@ -102,20 +106,28 @@ html.grid-ready .site-content {
 .landing-hero > :not(.pixel-wordmark),
 .landing-info,
 .site-footer {
-  opacity: 0;
-  transform: translateY(12px);
+  opacity: 1;
+  transform: none;
   transition: opacity .55s ease, transform .55s ease;
 }
+html.entrance-running:not(.content-ready) :is(.landing-nav, .landing-hero > :not(.pixel-wordmark), .landing-info, .site-footer) {
+  opacity: 0;
+  transform: translateY(12px);
+}
 .pixel-wordmark {
+  opacity: 1;
+  transform: none;
+  transition: opacity .55s ease .12s, transform .55s ease .12s;
+}
+html.entrance-running:not(.grid-ready) .pixel-wordmark {
   opacity: 0;
   transform: translateY(10px) scale(.98);
-  transition: opacity .55s ease .12s, transform .55s ease .12s;
 }
 html.grid-ready .pixel-wordmark {
   opacity: 1;
   transform: translateY(0) scale(1);
 }
-html.content-ready :is(.landing-nav, .landing-hero > :not(.pixel-wordmark), .landing-info, .site-footer) {
+html.entrance-running.content-ready :is(.landing-nav, .landing-hero > :not(.pixel-wordmark), .landing-info, .site-footer) {
   opacity: 1;
   transform: translateY(0);
 }
